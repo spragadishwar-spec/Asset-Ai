@@ -7,8 +7,10 @@
        ========================================================================= -->
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Asset AI — 26T-M2-AD-P03 (T1–T6)</title>
-  <style>
+  <title>Asset AI - 26T-M2-AD-P03 (T1-T6)</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#4f46e5">
+<style>
     /* =========================================================================
        1. DESIGN TOKENS, GLASS SURFACES & UNIFORM READABLE TYPOGRAPHY (T1)
        ========================================================================= */
@@ -3977,5 +3979,12 @@
       }
     })();
   </script>
+  <script>
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", () => {
+      navigator.serviceWorker.register("sw.js");
+    });
+  }
+</script>
 </body>
 </html>
