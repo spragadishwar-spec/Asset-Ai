@@ -1,0 +1,3981 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- =========================================================================
+       ASSET AI — PROJECT 26T-M2-AD-P03 (TECHNICAL TASKS T1 THROUGH T6)
+       Complete Single-File Mobile-First Web Application
+       ========================================================================= -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Asset AI — 26T-M2-AD-P03 (T1–T6)</title>
+  <style>
+    /* =========================================================================
+       1. DESIGN TOKENS, GLASS SURFACES & UNIFORM READABLE TYPOGRAPHY (T1)
+       ========================================================================= */
+
+    :root {
+      --bg-canvas: #eef2f7;
+      --bg-gradient: none;
+      --wallpaper-image: none;
+
+      --card-rgb: 255, 255, 255;
+      --card-alt-rgb: 248, 250, 252;
+      --card-alpha: 0.94;
+
+      --bg-surface: rgba(var(--card-rgb), var(--card-alpha));
+      --bg-surface-solid: #ffffff;
+      --bg-surface-alt: rgba(var(--card-alt-rgb), 0.92);
+      --bg-surface-muted: #e2e8f0;
+
+      --bg-info-soft: #e0f2fe;
+      --bg-success-soft: #dcfce7;
+      --bg-warn-soft: #fef3c7;
+      --bg-danger-soft: #fee2e2;
+      --bg-accent-soft: #ede9fe;
+
+      --ink-primary: #0f172a;
+      --ink-secondary: #1e293b;
+      --ink-muted: #334155;
+      --ink-inverse: #ffffff;
+      --ink-info: #0369a1;
+      --ink-success: #15803d;
+      --ink-warn: #b45309;
+      --ink-danger: #b91c1c;
+      --ink-accent: #6d28d9;
+
+      --brand-primary: #2563eb;
+      --brand-primary-hover: #1d4ed8;
+      --brand-accent: #7c3aed;
+      --brand-success: #16a34a;
+      --brand-warn: #d97706;
+      --brand-danger: #dc2626;
+
+      --line-subtle: rgba(148, 163, 184, 0.42);
+      --line-strong: rgba(100, 116, 139, 0.55);
+      --line-focus: #2563eb;
+
+      --shadow-card: 0 8px 24px rgba(15, 23, 42, 0.1);
+      --shadow-float: 0 18px 40px rgba(15, 23, 42, 0.25);
+      --shadow-nav: 0 -6px 20px rgba(15, 23, 42, 0.12);
+
+      --radius-sm: 12px;
+      --radius-md: 16px;
+      --radius-lg: 20px;
+      --radius-pill: 9999px;
+
+      /* Uniform readable font family and sizes across the entire application */
+      --font-uniform: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --fs-body: 15px;
+      --fs-control: 15px;
+      --fs-heading: 17px;
+      --fs-title: 19px;
+      --fs-clock: 26px;
+      --lh-uniform: 1.5;
+
+      --nav-height: 70px;
+      --max-width: 560px;
+    }
+
+    body.dark-mode {
+      --card-rgb: 17, 24, 39;
+      --card-alt-rgb: 30, 41, 59;
+
+      --bg-surface: rgba(var(--card-rgb), var(--card-alpha));
+      --bg-surface-solid: #111827;
+      --bg-surface-alt: rgba(var(--card-alt-rgb), 0.92);
+      --bg-surface-muted: #273549;
+
+      --bg-info-soft: #0c4a6e;
+      --bg-success-soft: #14532d;
+      --bg-warn-soft: #78350f;
+      --bg-danger-soft: #7f1d1d;
+      --bg-accent-soft: #4c1d95;
+
+      --ink-primary: #f8fafc;
+      --ink-secondary: #f1f5f9;
+      --ink-muted: #cbd5e1;
+      --ink-inverse: #ffffff;
+      --ink-info: #bae6fd;
+      --ink-success: #bbf7d0;
+      --ink-warn: #fde68a;
+      --ink-danger: #fecaca;
+      --ink-accent: #ddd6fe;
+
+      --brand-primary: #3b82f6;
+      --brand-primary-hover: #2563eb;
+      --brand-accent: #8b5cf6;
+      --brand-success: #22c55e;
+      --brand-warn: #f59e0b;
+      --brand-danger: #ef4444;
+
+      --line-subtle: rgba(148, 163, 184, 0.28);
+      --line-strong: rgba(148, 163, 184, 0.45);
+      --line-focus: #60a5fa;
+
+      --shadow-card: 0 8px 26px rgba(0, 0, 0, 0.48);
+      --shadow-float: 0 18px 44px rgba(0, 0, 0, 0.75);
+      --shadow-nav: 0 -6px 22px rgba(0, 0, 0, 0.65);
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      font-family: var(--font-uniform);
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      font-size: var(--fs-body);
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      padding: 0 0 calc(var(--nav-height) + 28px) 0;
+      min-height: 100vh;
+      background-color: var(--bg-canvas);
+      background-image: var(--wallpaper-image), var(--bg-gradient);
+      background-size: cover, cover;
+      background-position: center center, center center;
+      background-attachment: fixed, fixed;
+      color: var(--ink-primary);
+      font-family: var(--font-uniform);
+      font-size: var(--fs-body);
+      line-height: var(--lh-uniform);
+      overflow-x: hidden;
+      transition: background-color 0.25s ease, color 0.2s ease;
+    }
+
+    h1 {
+      margin: 0 0 4px 0;
+      font-size: var(--fs-title);
+      font-weight: 700;
+      line-height: 1.35;
+      color: var(--ink-primary);
+    }
+
+    h2, h3, h4 {
+      margin: 0 0 8px 0;
+      font-size: var(--fs-heading);
+      font-weight: 700;
+      line-height: 1.35;
+      color: var(--ink-primary);
+    }
+
+    p, div, span, label, li, small, code, pre {
+      font-family: var(--font-uniform);
+      font-size: var(--fs-body);
+      line-height: var(--lh-uniform);
+    }
+
+    p {
+      margin: 0 0 10px 0;
+      color: var(--ink-muted);
+    }
+
+    .app-container {
+      width: 100%;
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 14px;
+    }
+
+    /* High-Contrast Frosted Glass Card */
+    .surface-card {
+      background-color: var(--bg-surface);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--line-subtle);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .surface-card-highlight {
+      border: 2px solid var(--brand-primary);
+    }
+
+    .row-between {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+
+    .row-between > h1,
+    .row-between > h2,
+    .row-between > h3 {
+      margin: 0;
+    }
+
+    /* Brand Header & Avatars */
+    .brand-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 12px;
+      border-radius: var(--radius-pill);
+      background: linear-gradient(135deg, var(--brand-primary), var(--brand-accent));
+      color: #ffffff;
+      font-weight: 700;
+      letter-spacing: 0.2px;
+    }
+
+    .brand-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background-color: #ffffff;
+      display: inline-block;
+    }
+
+    .profile-header-cluster {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .avatar-frame {
+      width: 52px;
+      height: 52px;
+      border-radius: var(--radius-pill);
+      border: 2px solid var(--brand-primary);
+      background-color: var(--bg-info-soft);
+      color: var(--ink-info);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .avatar-frame-lg {
+      width: 78px;
+      height: 78px;
+    }
+
+    .avatar-frame-sm {
+      width: 44px;
+      height: 44px;
+      border-width: 1px;
+    }
+
+    .avatar-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* Appearance Swatch Grid */
+    .swatch-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    @media (min-width: 430px) {
+      .swatch-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    .swatch-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 10px 6px;
+      border-radius: var(--radius-sm);
+      border: 2px solid var(--line-subtle);
+      background-color: var(--bg-surface-alt);
+      color: var(--ink-primary);
+      font-weight: 600;
+      min-height: 68px;
+    }
+
+    .swatch-btn.swatch-active {
+      border-color: var(--brand-primary);
+      box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.25);
+    }
+
+    .swatch-circle {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 1px solid rgba(15, 23, 42, 0.25);
+      display: inline-block;
+    }
+
+    /* Banners & Callouts */
+    .alert-banner {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 14px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--line-subtle);
+      margin-bottom: 12px;
+      font-weight: 600;
+    }
+
+    .alert-info {
+      background-color: var(--bg-info-soft);
+      color: var(--ink-info);
+      border-color: var(--brand-primary);
+    }
+
+    .alert-success {
+      background-color: var(--bg-success-soft);
+      color: var(--ink-success);
+      border-color: var(--brand-success);
+    }
+
+    .alert-warn {
+      background-color: var(--bg-warn-soft);
+      color: var(--ink-warn);
+      border-color: var(--brand-warn);
+    }
+
+    .alert-error {
+      background-color: var(--bg-danger-soft);
+      color: var(--ink-danger);
+      border-color: var(--brand-danger);
+    }
+
+    .validation-box {
+      background-color: var(--bg-danger-soft);
+      color: var(--ink-danger);
+      border: 1px solid var(--brand-danger);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      margin-bottom: 12px;
+      font-weight: 600;
+    }
+
+    .info-callout {
+      background-color: var(--bg-surface-alt);
+      border: 1px solid var(--line-subtle);
+      border-left: 4px solid var(--brand-primary);
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+      margin-bottom: 12px;
+      color: var(--ink-secondary);
+    }
+
+    /* Badges & Chips */
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .status-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 12px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--line-subtle);
+      background-color: var(--bg-surface-alt);
+      color: var(--ink-secondary);
+      font-weight: 600;
+    }
+
+    .chip-info {
+      background-color: var(--bg-info-soft);
+      color: var(--ink-info);
+      border-color: var(--brand-primary);
+    }
+
+    .chip-success {
+      background-color: var(--bg-success-soft);
+      color: var(--ink-success);
+      border-color: var(--brand-success);
+    }
+
+    .chip-warn {
+      background-color: var(--bg-warn-soft);
+      color: var(--ink-warn);
+      border-color: var(--brand-warn);
+    }
+
+    .chip-danger {
+      background-color: var(--bg-danger-soft);
+      color: var(--ink-danger);
+      border-color: var(--brand-danger);
+    }
+
+    .chip-accent {
+      background-color: var(--bg-accent-soft);
+      color: var(--ink-accent);
+      border-color: var(--brand-accent);
+    }
+
+    /* Form Controls */
+    .field-group {
+      margin-bottom: 12px;
+    }
+
+    .field-label {
+      display: block;
+      margin-bottom: 6px;
+      font-weight: 700;
+      color: var(--ink-secondary);
+    }
+
+    input[type="text"],
+    input[type="password"],
+    input[type="email"],
+    input[type="number"],
+    input[type="file"],
+    select,
+    textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--line-strong);
+      background-color: var(--bg-surface-alt);
+      color: var(--ink-primary);
+      font-family: var(--font-uniform);
+      font-size: var(--fs-control);
+      line-height: var(--lh-uniform);
+      outline: none;
+    }
+
+    input[type="color"] {
+      width: 100%;
+      height: 46px;
+      padding: 4px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--line-strong);
+      background-color: var(--bg-surface-alt);
+      cursor: pointer;
+    }
+
+    textarea {
+      min-height: 92px;
+      resize: vertical;
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      border-color: var(--line-focus);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.22);
+    }
+
+    input[type="range"] {
+      width: 100%;
+      height: 28px;
+      accent-color: var(--brand-primary);
+      margin: 4px 0 12px 0;
+      cursor: pointer;
+    }
+
+    input[type="checkbox"] {
+      width: 22px;
+      height: 22px;
+      margin: 0;
+      accent-color: var(--brand-primary);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .grid-two {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    @media (min-width: 440px) {
+      .grid-two {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    /* Buttons */
+    button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      min-height: 46px;
+      padding: 11px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid transparent;
+      font-family: var(--font-uniform);
+      font-size: var(--fs-control);
+      font-weight: 700;
+      line-height: 1.3;
+      cursor: pointer;
+      transition: background-color 0.15s ease, transform 0.08s ease;
+    }
+
+    button:active {
+      transform: scale(0.985);
+    }
+
+    button:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background-color: var(--brand-primary);
+      color: var(--ink-inverse);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background-color: var(--brand-primary-hover);
+    }
+
+    .btn-secondary {
+      background-color: var(--bg-surface-muted);
+      color: var(--ink-primary);
+      border-color: var(--line-strong);
+    }
+
+    .btn-success {
+      background-color: var(--brand-success);
+      color: var(--ink-inverse);
+    }
+
+    .btn-warn {
+      background-color: var(--brand-warn);
+      color: var(--ink-inverse);
+    }
+
+    .btn-accent {
+      background-color: var(--brand-accent);
+      color: var(--ink-inverse);
+    }
+
+    .btn-danger {
+      background-color: var(--bg-danger-soft);
+      color: var(--ink-danger);
+      border-color: var(--brand-danger);
+    }
+
+    .btn-compact {
+      width: auto;
+      min-height: 40px;
+      padding: 8px 12px;
+    }
+
+    .btn-stack > button + button {
+      margin-top: 10px;
+    }
+
+    .btn-pair {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    /* Metric Grid & Progress Bars */
+    .metric-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .metric-tile {
+      background-color: var(--bg-surface-alt);
+      border: 1px solid var(--line-subtle);
+      border-radius: var(--radius-md);
+      padding: 10px 8px;
+      text-align: center;
+    }
+
+    .metric-val {
+      font-weight: 700;
+      color: var(--ink-primary);
+    }
+
+    .metric-lbl {
+      color: var(--ink-muted);
+      margin-top: 2px;
+    }
+
+    .meter-bar {
+      width: 100%;
+      height: 10px;
+      background-color: var(--bg-surface-muted);
+      border-radius: var(--radius-pill);
+      overflow: hidden;
+      margin-bottom: 12px;
+    }
+
+    .meter-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--brand-primary), var(--brand-accent));
+      border-radius: var(--radius-pill);
+      transition: width 0.25s ease;
+    }
+
+    .filter-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    @media (min-width: 440px) {
+      .filter-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    /* List Rows */
+    .list-row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--line-subtle);
+    }
+
+    .list-row:last-child {
+      border-bottom: none;
+      padding-bottom: 2px;
+    }
+
+    .list-row-main {
+      flex: 1;
+      min-width: 0;
+      cursor: pointer;
+    }
+
+    .list-row-title {
+      font-weight: 700;
+      color: var(--ink-primary);
+      word-break: break-word;
+    }
+
+    .list-row-done {
+      text-decoration: line-through;
+      opacity: 0.65;
+    }
+
+    .list-row-actions {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .action-cluster {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .timer-display {
+      font-size: var(--fs-clock);
+      font-weight: 700;
+      text-align: center;
+      padding: 12px 0;
+      margin: 6px 0 12px 0;
+      border-radius: var(--radius-md);
+      background-color: var(--bg-surface-alt);
+      border: 1px solid var(--line-subtle);
+      color: var(--brand-primary);
+      letter-spacing: 2px;
+    }
+
+    .preset-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .note-box {
+      background-color: var(--bg-surface-alt);
+      border: 1px solid var(--line-subtle);
+      border-radius: var(--radius-md);
+      padding: 12px;
+      margin-bottom: 10px;
+    }
+
+    .history-item {
+      background-color: var(--bg-surface-alt);
+      border: 1px solid var(--line-subtle);
+      border-left: 4px solid var(--brand-primary);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      margin-bottom: 8px;
+      word-break: break-word;
+    }
+
+    .history-unread {
+      border-left-color: var(--brand-warn);
+      background-color: var(--bg-surface);
+    }
+
+    .summary-box {
+      margin-top: 12px;
+      background-color: var(--bg-surface-alt);
+      border: 1px solid var(--line-strong);
+      border-radius: var(--radius-md);
+      padding: 12px;
+    }
+
+    /* Screen Time Lock Overlay */
+    .lock-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 1200;
+      background-color: rgba(7, 11, 20, 0.97);
+      color: #f8fafc;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+
+    .lock-card {
+      width: 100%;
+      max-width: 440px;
+      background-color: #111827;
+      border: 2px solid #3b82f6;
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      text-align: center;
+      box-shadow: var(--shadow-float);
+    }
+
+    .lock-card h2,
+    .lock-card p,
+    .lock-card div,
+    .lock-card button,
+    .lock-card input {
+      font-family: var(--font-uniform);
+      font-size: var(--fs-body);
+    }
+
+    .lock-card .timer-display {
+      font-size: var(--fs-clock);
+      background-color: #1e293b;
+      color: #93c5fd;
+      border-color: #475569;
+    }
+
+    .lock-card input {
+      background-color: #1e293b;
+      color: #f8fafc;
+      border-color: #64748b;
+      text-align: center;
+    }
+
+    /* Bottom Navigation Bar (6 Destinations) */
+    .bottom-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: var(--nav-height);
+      background-color: var(--bg-surface-solid);
+      border-top: 1px solid var(--line-strong);
+      box-shadow: var(--shadow-nav);
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      z-index: 300;
+    }
+
+    .bar-btn {
+      margin: 0;
+      min-height: var(--nav-height);
+      padding: 6px 2px;
+      border-radius: 0;
+      border: none;
+      border-top: 3px solid transparent;
+      background-color: transparent;
+      color: var(--ink-muted);
+      font-size: var(--fs-body);
+      font-weight: 600;
+    }
+
+    .bar-btn.bar-active {
+      color: var(--brand-primary);
+      border-top-color: var(--brand-primary);
+      background-color: var(--bg-surface-alt);
+      font-weight: 700;
+    }
+
+    @media (min-width: 600px) {
+      .app-container {
+        padding-top: 20px;
+      }
+      .bottom-bar {
+        max-width: var(--max-width);
+        left: 50%;
+        transform: translateX(-50%);
+        border-left: 1px solid var(--line-strong);
+        border-right: 1px solid var(--line-strong);
+        border-top-left-radius: var(--radius-md);
+        border-top-right-radius: var(--radius-md);
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="app-container" id="mainAppContainer" aria-live="polite"></main>
+  <div id="lockScreenContainer"></div>
+  <nav class="bottom-bar" id="bottomNavigationBar" aria-label="Asset AI Navigation">
+    <button type="button" id="tabBtn-tasks" class="bar-btn bar-active" onclick="AppController.selectTab('tasks')">Tasks</button>
+    <button type="button" id="tabBtn-ai" class="bar-btn" onclick="AppController.selectTab('ai')">AI</button>
+    <button type="button" id="tabBtn-compete" class="bar-btn" onclick="AppController.selectTab('compete')">Peers</button>
+    <button type="button" id="tabBtn-relax" class="bar-btn" onclick="AppController.selectTab('relax')">Relax</button>
+    <button type="button" id="tabBtn-alerts" class="bar-btn" onclick="AppController.selectTab('alerts')">Alerts</button>
+    <button type="button" id="tabBtn-role" class="bar-btn" onclick="AppController.selectTab('role')">Studio</button>
+  </nav>
+
+  <script>
+    /* =========================================================================
+       1. CONSTANTS, APPEARANCE PRESETS & SVG WALLPAPERS (T1–T6)
+       ========================================================================= */
+
+    const APP_CONFIG = Object.freeze({
+      name: 'Asset AI',
+      projectCode: '26T-M2-AD-P03',
+      domainCode: '26T-M2-AD',
+      domainTitle: 'App Development',
+      storageKey: 'asset_ai_p03_v7_state',
+      defaultPin: '1234',
+      minHours: 0.25,
+      maxHours: 60,
+      maxDataUrlChars: 1600000
+    });
+
+    const BACKGROUND_THEMES = Object.freeze([
+      {
+        id: 'slate',
+        label: 'Clean Slate',
+        color: '#eef2f7',
+        gradient: 'linear-gradient(160deg, #eef2f7 0%, #dbeafe 100%)',
+        swatch: 'linear-gradient(135deg, #eef2f7, #93c5fd)',
+        dark: false
+      },
+      {
+        id: 'mint',
+        label: 'Mint Breeze',
+        color: '#ecfdf5',
+        gradient: 'linear-gradient(160deg, #ecfdf5 0%, #a7f3d0 100%)',
+        swatch: 'linear-gradient(135deg, #ecfdf5, #34d399)',
+        dark: false
+      },
+      {
+        id: 'sand',
+        label: 'Warm Sand',
+        color: '#fffbeb',
+        gradient: 'linear-gradient(160deg, #fffbeb 0%, #fde68a 100%)',
+        swatch: 'linear-gradient(135deg, #fffbeb, #fbbf24)',
+        dark: false
+      },
+      {
+        id: 'sunset',
+        label: 'Sunset Glow',
+        color: '#fff1f2',
+        gradient: 'linear-gradient(160deg, #fff1f2 0%, #fecdd3 50%, #fed7aa 100%)',
+        swatch: 'linear-gradient(135deg, #fb7185, #fb923c)',
+        dark: false
+      },
+      {
+        id: 'obsidian',
+        label: 'Obsidian',
+        color: '#070b14',
+        gradient: 'linear-gradient(160deg, #070b14 0%, #1e1b4b 100%)',
+        swatch: 'linear-gradient(135deg, #070b14, #312e81)',
+        dark: true
+      },
+      {
+        id: 'ocean',
+        label: 'Ocean Deep',
+        color: '#042f2e',
+        gradient: 'linear-gradient(160deg, #042f2e 0%, #0f172a 100%)',
+        swatch: 'linear-gradient(135deg, #0d9488, #0f172a)',
+        dark: true
+      },
+      {
+        id: 'indigo',
+        label: 'Royal Indigo',
+        color: '#1e1b4b',
+        gradient: 'linear-gradient(160deg, #1e1b4b 0%, #4c1d95 100%)',
+        swatch: 'linear-gradient(135deg, #4338ca, #7c3aed)',
+        dark: true
+      },
+      {
+        id: 'custom',
+        label: 'Custom Color',
+        color: '#dbeafe',
+        gradient: 'none',
+        swatch: 'conic-gradient(#ef4444, #f59e0b, #10b981, #3b82f6, #8b5cf6)',
+        dark: false
+      }
+    ]);
+
+    const BUILTIN_WALLPAPERS = Object.freeze([
+      {
+        id: 'none',
+        label: 'None (Color / Gradient)',
+        cssValue: 'none'
+      },
+      {
+        id: 'aurora',
+        label: 'Aurora Waves',
+        cssValue: `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 1200'%3E%3Cdefs%3E%3ClinearGradient id='g1' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%232563eb'/%3E%3Cstop offset='50%25' stop-color='%237c3aed'/%3E%3Cstop offset='100%25' stop-color='%230d9488'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='800' height='1200' fill='url(%23g1)'/%3E%3Cpath d='M0 320 Q 260 220 520 340 T 800 300 L 800 1200 L 0 1200 Z' fill='%23ffffff' fill-opacity='0.14'/%3E%3Cpath d='M0 640 Q 340 520 620 680 T 800 620 L 800 1200 L 0 1200 Z' fill='%23000000' fill-opacity='0.18'/%3E%3C/svg%3E")`
+      },
+      {
+        id: 'mesh',
+        label: 'Geometric Mesh',
+        cssValue: `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 900'%3E%3Crect width='600' height='900' fill='%230f172a'/%3E%3Ccircle cx='120' cy='180' r='220' fill='%233b82f6' fill-opacity='0.35'/%3E%3Ccircle cx='490' cy='340' r='250' fill='%238b5cf6' fill-opacity='0.32'/%3E%3Ccircle cx='240' cy='720' r='260' fill='%2314b8a6' fill-opacity='0.28'/%3E%3C/svg%3E")`
+      },
+      {
+        id: 'grid',
+        label: 'Minimal Study Grid',
+        cssValue: `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' fill='%23f8fafc'/%3E%3Cpath d='M 48 0 L 0 0 0 48' fill='none' stroke='%23cbd5e1' stroke-width='1.5'/%3E%3C/svg%3E")`
+      },
+      {
+        id: 'starfield',
+        label: 'Starfield Night',
+        cssValue: `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 600'%3E%3Crect width='400' height='600' fill='%23050816'/%3E%3Ccircle cx='60' cy='90' r='2' fill='%23ffffff'/%3E%3Ccircle cx='180' cy='50' r='1.5' fill='%2393c5fd'/%3E%3Ccircle cx='320' cy='130' r='2.5' fill='%23fde68a'/%3E%3Ccircle cx='90' cy='260' r='1.8' fill='%23ffffff'/%3E%3Ccircle cx='270' cy='310' r='2' fill='%23c4b5fd'/%3E%3Ccircle cx='140' cy='450' r='2.2' fill='%23ffffff'/%3E%3Ccircle cx='340' cy='510' r='1.8' fill='%2393c5fd'/%3E%3C/svg%3E")`
+      }
+    ]);
+
+    const SUBJECTS = Object.freeze([
+      'DBMS',
+      'Operating Systems',
+      'Computer Networks',
+      'Data Structures',
+      'Software Engineering',
+      'Machine Learning',
+      'Mobile App Dev',
+      'General'
+    ]);
+
+    const PRIORITY_ORDER = Object.freeze({
+      High: 1,
+      Medium: 2,
+      Low: 3
+    });
+
+    const AUDIO_TRACKS = Object.freeze([
+      { id: 'rain', label: 'Rain Ambience', summary: 'Soft low-pass rain soundscape for calm study.' },
+      { id: 'lofi', label: 'Warm Lo-Fi Drone', summary: 'Gentle harmonic chord drone for steady focus.' },
+      { id: 'focus', label: 'Alpha Focus Hum', summary: 'Soft dual-tone hum (174 Hz / 184 Hz) for concentration.' }
+    ]);
+
+    const BUILTIN_TIPS = Object.freeze([
+      {
+        id: 'tip-eye',
+        title: '20-20-20 Eye Rule',
+        category: 'Screen Care',
+        detail: 'Every 20 minutes of screen time, look at something 20 feet away for 20 seconds.'
+      },
+      {
+        id: 'tip-feynman',
+        title: 'Feynman Explanation',
+        category: 'Understanding',
+        detail: 'Explain a concept in plain language aloud. Any stumble highlights what to review next.'
+      },
+      {
+        id: 'tip-recall',
+        title: 'Active Recall First',
+        category: 'Memory',
+        detail: 'Write down key points from memory before re-reading your textbook or slides.'
+      },
+      {
+        id: 'tip-spaced',
+        title: 'Spaced Revision',
+        category: 'Retention',
+        detail: 'Review important topics after 1 day, 3 days, and 7 days instead of last-minute cramming.'
+      }
+    ]);
+
+    const CHECKLIST_T1_T6 = Object.freeze([
+      { code: 'T1', text: 'Multi-tab mobile UI, custom wallpaper/background studio & readable glass cards' },
+      { code: 'T2', text: 'Onboarding, Student/Mentor roles & gallery profile photo persistence' },
+      { code: 'T3', text: 'Task form validation, inline editing, search, status/subject filters' },
+      { code: 'T4', text: 'Simulated REST API sync with latency & error handling' },
+      { code: 'T5', text: 'Offline-first storage queue, activity logs & Notification Center' },
+      { code: 'T6', text: 'AI planner, focus timer, music, screen lock, peer competition & summary' }
+    ]);
+
+    function getTodayDateStr() {
+      try {
+        return new Date().toISOString().slice(0, 10);
+      } catch (_) {
+        return '2026-01-01';
+      }
+    }
+
+    function getNowTimeStr() {
+      try {
+        return new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+      } catch (_) {
+        return '12:00:00';
+      }
+    }
+
+    function makeId(prefix) {
+      return `${prefix}-${Date.now()}-${Math.floor(Math.random() * 100000)}`;
+    }
+
+    function escapeText(value) {
+      return String(value ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function escapeJsArg(value) {
+      return String(value ?? '')
+        .replace(/\\/g, '\\\\')
+        .replace(/'/g, "\\'")
+        .replace(/\n/g, ' ');
+    }
+
+    function formatClock(seconds) {
+      const n = Math.max(0, Math.floor(Number(seconds) || 0));
+      const mm = String(Math.floor(n / 60)).padStart(2, '0');
+      const ss = String(n % 60).padStart(2, '0');
+      return `${mm}:${ss}`;
+    }
+
+    function formatHours(val) {
+      const num = Number(val) || 0;
+      return Number.isInteger(num) ? `${num}h` : `${num.toFixed(1)}h`;
+    }
+
+    function getInitials(nameStr) {
+      const parts = String(nameStr || 'AA')
+        .trim()
+        .split(/\s+/)
+        .filter(Boolean);
+      if (parts.length === 0) return 'AA';
+      if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
+      return `${parts[0][0] || ''}${parts[1][0] || ''}`.toUpperCase();
+    }
+
+    function byId(elementId) {
+      try {
+        return document.getElementById(elementId);
+      } catch (_) {
+        return null;
+      }
+    }
+
+    function resizeGalleryImage(file, maxDimension, quality, onDone, onFail) {
+      try {
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          const rawUrl = ev && ev.target ? String(ev.target.result || '') : '';
+          if (!rawUrl.startsWith('data:image/')) {
+            onFail('Invalid image data.');
+            return;
+          }
+          const img = new Image();
+          img.onload = () => {
+            try {
+              const canvas = document.createElement('canvas');
+              let w = img.width || maxDimension;
+              let h = img.height || maxDimension;
+              if (w > maxDimension || h > maxDimension) {
+                if (w >= h) {
+                  h = Math.round((h * maxDimension) / w);
+                  w = maxDimension;
+                } else {
+                  w = Math.round((w * maxDimension) / h);
+                  h = maxDimension;
+                }
+              }
+              canvas.width = w;
+              canvas.height = h;
+              const ctx = canvas.getContext('2d');
+              if (!ctx) {
+                onDone(rawUrl);
+                return;
+              }
+              ctx.drawImage(img, 0, 0, w, h);
+              const compressed = canvas.toDataURL('image/jpeg', quality);
+              onDone(compressed && compressed.startsWith('data:image/') ? compressed : rawUrl);
+            } catch (_) {
+              onDone(rawUrl);
+            }
+          };
+          img.onerror = () => onDone(rawUrl);
+          img.src = rawUrl;
+        };
+        reader.onerror = () => onFail('Could not read file from gallery.');
+        reader.readAsDataURL(file);
+      } catch (err) {
+        onFail(err && err.message ? err.message : 'Gallery error.');
+      }
+    }
+
+    function createDefaultPeers() {
+      return [
+        {
+          id: 'peer-ananya',
+          name: 'Ananya Nair',
+          track: 'DBMS & SQL',
+          xp: 245,
+          studyHours: 14.5,
+          completedTasks: 9,
+          totalTasks: 11,
+          streakDays: 6,
+          goalHours: 16,
+          focusNote: 'Completed B-Tree indexing & query optimization drills.'
+        },
+        {
+          id: 'peer-rohan',
+          name: 'Rohan Verma',
+          track: 'Operating Systems',
+          xp: 190,
+          studyHours: 11.0,
+          completedTasks: 7,
+          totalTasks: 10,
+          streakDays: 4,
+          goalHours: 14,
+          focusNote: 'Practicing deadlock avoidance & paging numericals.'
+        },
+        {
+          id: 'peer-meera',
+          name: 'Meera Krishnan',
+          track: 'Computer Networks',
+          xp: 155,
+          studyHours: 8.5,
+          completedTasks: 6,
+          totalTasks: 9,
+          streakDays: 5,
+          goalHours: 12,
+          focusNote: 'Summarizing subnetting & HTTP/3 transport layers.'
+        },
+        {
+          id: 'peer-kabir',
+          name: 'Kabir Das',
+          track: 'Data Structures',
+          xp: 105,
+          studyHours: 6.0,
+          completedTasks: 4,
+          totalTasks: 8,
+          streakDays: 2,
+          goalHours: 10,
+          focusNote: 'Working through graph BFS/DFS and heap problems.'
+        }
+      ];
+    }
+
+    function createDefaultState() {
+      const today = getTodayDateStr();
+      const nowTime = getNowTimeStr();
+      return {
+        activeTab: 'tasks',
+        showQuickStudio: false,
+        darkMode: false,
+        bgPresetId: 'slate',
+        customBgHex: '#dbeafe',
+        wallpaperPresetId: 'none',
+        customWallpaperDataUrl: '',
+        cardOpacity: 0.94,
+        banner: null,
+        capabilityWarning: '',
+
+        onboarded: false,
+        onboardingStep: 1,
+        studentName: 'Aarav Sharma',
+        studentEmail: 'aarav.student@example.edu',
+        role: 'Student',
+        avatarDataUrl: '',
+        mentorNote: 'Great consistency on DBMS. Finish OS scheduling problems before deadline.',
+
+        taskFilter: 'all',
+        taskSort: 'priority',
+        subjectFilter: 'ALL',
+        searchText: '',
+        editingTaskId: null,
+        tasks: [
+          {
+            id: 'task-1',
+            title: 'Revise SQL Joins & 3NF Normalization',
+            subject: 'DBMS',
+            hours: 2,
+            priority: 'High',
+            dueHours: 10,
+            completed: false,
+            synced: true
+          },
+          {
+            id: 'task-2',
+            title: 'Practice CPU Scheduling & Deadlocks',
+            subject: 'Operating Systems',
+            hours: 1.5,
+            priority: 'High',
+            dueHours: 24,
+            completed: false,
+            synced: true
+          },
+          {
+            id: 'task-3',
+            title: 'Review TCP Congestion Control Notes',
+            subject: 'Computer Networks',
+            hours: 1,
+            priority: 'Medium',
+            dueHours: 48,
+            completed: true,
+            synced: true
+          }
+        ],
+
+        isOnline: true,
+        isSyncing: false,
+        lastSyncTime: nowTime,
+        apiDelayMs: 400,
+        simulateApiError: false,
+
+        browserNotificationStatus: 'default',
+        scheduledReminderMinutes: 30,
+        alertFilter: 'all',
+        notifications: [
+          {
+            id: 'notif-1',
+            title: 'Deadline Reminder: SQL Joins & 3NF',
+            message: 'Due within 10 hours under DBMS. Tap Mark Read once reviewed.',
+            category: 'Deadline',
+            time: nowTime,
+            read: false
+          },
+          {
+            id: 'notif-2',
+            title: 'Offline-First Sync Ready',
+            message: 'Changes made while offline queue safely and sync when online.',
+            category: 'Sync',
+            time: nowTime,
+            read: true
+          }
+        ],
+        notifiedTaskIds: ['task-1'],
+        activityLog: [
+          {
+            id: 'act-1',
+            time: nowTime,
+            tag: 'START',
+            detail: 'Asset AI initialized with local storage persistence.'
+          }
+        ],
+
+        aiTopic: '',
+        aiSubject: 'Data Structures',
+        geminiApiKey: '',
+        aiLoading: false,
+        aiSteps: [],
+
+        focusMinutes: 25,
+        focusRemainingSec: 25 * 60,
+        focusRunning: false,
+        focusSessionsDone: 1,
+        autoLockOnFocus: false,
+
+        audioTrack: 'rain',
+        audioPlaying: false,
+        audioVolume: 0.25,
+
+        tipIndex: 0,
+        customTips: [],
+
+        lockActive: false,
+        lockMinutes: 15,
+        lockRemainingSec: 15 * 60,
+        lockPin: APP_CONFIG.defaultPin,
+        lockError: '',
+        screenDate: today,
+        screenSecondsToday: 0,
+        dailyScreenLimitMin: 120,
+
+        streakDays: 3,
+        focusXp: 120,
+        weeklyGoalHours: 12,
+        guardrailEnabled: true,
+        distractionRules: [
+          { id: 'rule-1', name: 'Short Video Feeds', category: 'Social Feed', active: true },
+          { id: 'rule-2', name: 'Online Games', category: 'Entertainment', active: true },
+          { id: 'rule-3', name: 'Group Chats', category: 'Messaging', active: false }
+        ],
+
+        peerSort: 'xp',
+        peerSearch: '',
+        selectedPeerId: 'peer-ananya',
+        peers: createDefaultPeers(),
+
+        notes: [
+          {
+            id: 'note-1',
+            subject: 'DBMS',
+            title: 'ACID Properties Summary',
+            body: 'Atomicity, Consistency, Isolation, and Durability keep database transactions reliable.',
+            date: today
+          },
+          {
+            id: 'note-2',
+            subject: 'Operating Systems',
+            title: 'Deadlock Four Conditions',
+            body: 'Mutual Exclusion, Hold and Wait, No Preemption, and Circular Wait.',
+            date: today
+          }
+        ],
+
+        summaryText: ''
+      };
+    }
+
+    /* =========================================================================
+       2. SAFE STORAGE ENGINE & APPEARANCE CONTROLLER (T1, T4, T5)
+       ========================================================================= */
+
+    const StorageManager = {
+      readState() {
+        const fallback = createDefaultState();
+        try {
+          if (typeof window === 'undefined' || !window.localStorage) {
+            fallback.capabilityWarning = 'Local storage is unavailable here; session state stays in memory.';
+            return fallback;
+          }
+          const raw = window.localStorage.getItem(APP_CONFIG.storageKey);
+          if (!raw) return fallback;
+          const parsed = JSON.parse(raw);
+          if (!parsed || typeof parsed !== 'object') return fallback;
+
+          const merged = {
+            ...fallback,
+            ...parsed,
+            avatarDataUrl: typeof parsed.avatarDataUrl === 'string' && parsed.avatarDataUrl.startsWith('data:image/')
+              ? parsed.avatarDataUrl
+              : '',
+            customWallpaperDataUrl: typeof parsed.customWallpaperDataUrl === 'string' && parsed.customWallpaperDataUrl.startsWith('data:image/')
+              ? parsed.customWallpaperDataUrl
+              : '',
+            tasks: Array.isArray(parsed.tasks) ? parsed.tasks : fallback.tasks,
+            notifications: Array.isArray(parsed.notifications) ? parsed.notifications : fallback.notifications,
+            notifiedTaskIds: Array.isArray(parsed.notifiedTaskIds) ? parsed.notifiedTaskIds : [],
+            activityLog: Array.isArray(parsed.activityLog) ? parsed.activityLog : fallback.activityLog,
+            aiSteps: Array.isArray(parsed.aiSteps) ? parsed.aiSteps : [],
+            customTips: Array.isArray(parsed.customTips) ? parsed.customTips : [],
+            distractionRules: Array.isArray(parsed.distractionRules) ? parsed.distractionRules : fallback.distractionRules,
+            peers: Array.isArray(parsed.peers) && parsed.peers.length > 0 ? parsed.peers : fallback.peers,
+            notes: Array.isArray(parsed.notes) ? parsed.notes : fallback.notes
+          };
+
+          merged.focusRunning = false;
+          merged.audioPlaying = false;
+          merged.lockActive = false;
+          merged.lockError = '';
+          merged.isSyncing = false;
+          merged.aiLoading = false;
+
+          const today = getTodayDateStr();
+          if (merged.screenDate !== today) {
+            merged.screenDate = today;
+            merged.screenSecondsToday = 0;
+          }
+
+          return merged;
+        } catch (_) {
+          fallback.capabilityWarning = 'Storage access was restricted; running with clean default state.';
+          return fallback;
+        }
+      },
+
+      writeState(stateObj) {
+        try {
+          if (typeof window === 'undefined' || !window.localStorage) return;
+          const {
+            focusRunning,
+            audioPlaying,
+            lockActive,
+            lockError,
+            isSyncing,
+            aiLoading,
+            ...cleanCopy
+          } = stateObj;
+
+          window.localStorage.setItem(
+            APP_CONFIG.storageKey,
+            JSON.stringify({
+              ...cleanCopy,
+              focusRunning: false,
+              audioPlaying: false,
+              lockActive: false,
+              lockError: '',
+              isSyncing: false,
+              aiLoading: false
+            })
+          );
+        } catch (_) {
+          appState.capabilityWarning = 'Local storage is full; try a smaller wallpaper or reset data.';
+        }
+      },
+
+      clearState() {
+        try {
+          if (typeof window !== 'undefined' && window.localStorage) {
+            window.localStorage.removeItem(APP_CONFIG.storageKey);
+          }
+        } catch (_) {}
+      }
+    };
+
+    let appState = StorageManager.readState();
+
+    const AppearanceEngine = {
+      applyAppearance() {
+        try {
+          if (typeof document === 'undefined' || !document.body) return;
+          const body = document.body;
+          const rootStyle = document.documentElement.style;
+
+          body.classList.toggle('dark-mode', Boolean(appState.darkMode));
+
+          const alpha = Math.max(0.76, Math.min(1, Number(appState.cardOpacity || 0.94)));
+          rootStyle.setProperty('--card-alpha', String(alpha));
+
+          const preset = BACKGROUND_THEMES.find(p => p.id === appState.bgPresetId) || BACKGROUND_THEMES[0];
+          const bgColor = preset.id === 'custom' ? (appState.customBgHex || '#dbeafe') : preset.color;
+          const bgGradient = preset.id === 'custom' ? 'none' : preset.gradient;
+
+          rootStyle.setProperty('--bg-canvas', bgColor);
+          rootStyle.setProperty('--bg-gradient', bgGradient);
+
+          if (appState.wallpaperPresetId === 'custom_upload' && appState.customWallpaperDataUrl) {
+            rootStyle.setProperty('--wallpaper-image', `url("${appState.customWallpaperDataUrl}")`);
+          } else {
+            const wp = BUILTIN_WALLPAPERS.find(w => w.id === appState.wallpaperPresetId) || BUILTIN_WALLPAPERS[0];
+            rootStyle.setProperty('--wallpaper-image', wp.cssValue);
+          }
+        } catch (_) {}
+      },
+
+      selectBackgroundPreset(presetId) {
+        const preset = BACKGROUND_THEMES.find(p => p.id === presetId);
+        if (!preset) return;
+        appState.bgPresetId = preset.id;
+        if (preset.id !== 'custom') {
+          appState.darkMode = Boolean(preset.dark);
+        }
+        if (appState.wallpaperPresetId !== 'custom_upload' && appState.wallpaperPresetId !== 'none') {
+          appState.wallpaperPresetId = 'none';
+        }
+        logEvent('BG_THEME', `Applied background "${preset.label}".`);
+        setBanner(`Background set to ${preset.label}.`, 'success');
+        saveAndRender(true);
+      },
+
+      setCustomBackgroundColor(hexVal) {
+        const cleanHex = /^#[0-9a-fA-F]{6}$/.test(String(hexVal || '')) ? hexVal : '#dbeafe';
+        appState.bgPresetId = 'custom';
+        appState.customBgHex = cleanHex;
+        appState.wallpaperPresetId = 'none';
+        setBanner(`Custom background color ${cleanHex} applied.`, 'success');
+        saveAndRender(true);
+      },
+
+      selectWallpaperPreset(wallpaperId) {
+        appState.wallpaperPresetId = String(wallpaperId || 'none');
+        if (wallpaperId === 'mesh' || wallpaperId === 'starfield') {
+          appState.darkMode = true;
+        } else if (wallpaperId === 'grid') {
+          appState.darkMode = false;
+        }
+        const wp = BUILTIN_WALLPAPERS.find(w => w.id === wallpaperId);
+        logEvent('WALLPAPER', `Selected wallpaper "${wp ? wp.label : wallpaperId}".`);
+        setBanner(`Wallpaper updated: ${wp ? wp.label : wallpaperId}.`, 'success');
+        saveAndRender(true);
+      },
+
+      uploadCustomWallpaper(inputEl) {
+        const file = inputEl && inputEl.files && inputEl.files[0];
+        if (!file) {
+          setBanner('No wallpaper image selected.', 'warn');
+          saveAndRender(true);
+          return;
+        }
+        if (!file.type || !file.type.startsWith('image/')) {
+          setBanner('Please choose a valid image from your gallery.', 'error');
+          saveAndRender(true);
+          return;
+        }
+        resizeGalleryImage(
+          file,
+          960,
+          0.78,
+          (dataUrl) => {
+            if (dataUrl.length > APP_CONFIG.maxDataUrlChars) {
+              setBanner('Wallpaper image is too large; choose a smaller photo.', 'warn');
+              saveAndRender(true);
+              return;
+            }
+            appState.customWallpaperDataUrl = dataUrl;
+            appState.wallpaperPresetId = 'custom_upload';
+            logEvent('WALLPAPER_GALLERY', `Applied gallery wallpaper (${file.name || 'photo'}).`);
+            setBanner('Custom wallpaper applied from gallery!', 'success');
+            saveAndRender(true);
+          },
+          (errMsg) => {
+            setBanner(`Could not load wallpaper: ${errMsg}`, 'error');
+            saveAndRender(true);
+          }
+        );
+      },
+
+      clearCustomWallpaper() {
+        appState.customWallpaperDataUrl = '';
+        if (appState.wallpaperPresetId === 'custom_upload') {
+          appState.wallpaperPresetId = 'none';
+        }
+        setBanner('Custom wallpaper removed.', 'info');
+        saveAndRender(true);
+      },
+
+      setCardOpacity(value) {
+        appState.cardOpacity = Math.max(0.78, Math.min(1, Number(value) || 0.94));
+        this.applyAppearance();
+        StorageManager.writeState(appState);
+      },
+
+      toggleQuickStudio() {
+        appState.showQuickStudio = !appState.showQuickStudio;
+        saveAndRender(true);
+      }
+    };
+
+    function logEvent(tag, detail) {
+      const item = {
+        id: makeId('act'),
+        time: getNowTimeStr(),
+        tag: String(tag || 'EVENT').toUpperCase(),
+        detail: String(detail || '')
+      };
+      appState.activityLog = [item, ...(appState.activityLog || [])].slice(0, 45);
+    }
+
+    function setBanner(message, kind = 'info') {
+      appState.banner = message ? { message: String(message), kind } : null;
+    }
+
+    function saveAndRender(renderNow = true) {
+      AppearanceEngine.applyAppearance();
+      StorageManager.writeState(appState);
+      if (renderNow) {
+        RenderEngine.renderAll();
+      }
+    }
+
+    function getCurrentUserMetrics() {
+      const taskHours = (appState.tasks || []).reduce((sum, t) => sum + (Number(t.hours) || 0), 0);
+      const completedTasks = (appState.tasks || []).filter(t => t.completed).length;
+      const totalTasks = Math.max((appState.tasks || []).length, 1);
+      return {
+        id: 'current-user',
+        name: appState.studentName || 'Student',
+        track: appState.aiSubject || 'General',
+        xp: Number(appState.focusXp || 0),
+        studyHours: Number((taskHours + (Number(appState.focusSessionsDone || 0) * 0.4)).toFixed(1)),
+        completedTasks,
+        totalTasks,
+        streakDays: Number(appState.streakDays || 1),
+        goalHours: Number(appState.weeklyGoalHours || 12),
+        avatarDataUrl: appState.avatarDataUrl || '',
+        focusNote: appState.mentorNote || 'Active on Asset AI.',
+        isSelf: true
+      };
+    }
+
+    /* =========================================================================
+       3. NOTIFICATION CENTER & DEADLINE ALERT ENGINE (T5)
+       ========================================================================= */
+
+    const NotificationEngine = {
+      refreshPermissionState() {
+        try {
+          if (typeof window !== 'undefined' && 'Notification' in window) {
+            appState.browserNotificationStatus = String(Notification.permission || 'default');
+          } else {
+            appState.browserNotificationStatus = 'unsupported';
+          }
+        } catch (_) {
+          appState.browserNotificationStatus = 'unsupported';
+        }
+      },
+
+      pushNotification(title, message, category = 'Alert', fireBrowserNative = true) {
+        const entry = {
+          id: makeId('notif'),
+          title: String(title || 'Asset AI Alert'),
+          message: String(message || ''),
+          category: String(category || 'Alert'),
+          time: getNowTimeStr(),
+          read: false
+        };
+        appState.notifications = [entry, ...(appState.notifications || [])].slice(0, 60);
+        logEvent('NOTIFY', `${entry.category}: ${entry.title}`);
+
+        if (fireBrowserNative) {
+          this.trySystemNotification(entry.title, entry.message);
+        }
+      },
+
+      trySystemNotification(title, body) {
+        try {
+          if (typeof window === 'undefined' || !('Notification' in window)) return false;
+          if (Notification.permission === 'granted') {
+            new Notification(String(title), { body: String(body) });
+            return true;
+          }
+          return false;
+        } catch (_) {
+          return false;
+        }
+      },
+
+      async requestPermissionAndTest() {
+        try {
+          if (typeof window === 'undefined' || !('Notification' in window)) {
+            appState.browserNotificationStatus = 'unsupported';
+            this.pushNotification(
+              'In-App Notifications Active',
+              'System Notification API is unavailable here; alerts appear in your Notification Center.',
+              'System',
+              false
+            );
+            setBanner('System notifications unavailable here; In-App Notification Center is active.', 'warn');
+            saveAndRender(true);
+            return;
+          }
+
+          let status = Notification.permission;
+          if (status === 'default' && typeof Notification.requestPermission === 'function') {
+            status = await Notification.requestPermission();
+          }
+          appState.browserNotificationStatus = String(status || 'default');
+
+          if (status === 'granted') {
+            this.pushNotification(
+              'Asset AI Test Alert',
+              'Browser and in-app study notifications are active.',
+              'Test',
+              true
+            );
+            setBanner('Notification permission granted and test alert sent!', 'success');
+          } else {
+            this.pushNotification(
+              'Test Alert (In-App Mode)',
+              'Browser notification permission was not granted; alert saved to Notification Center.',
+              'Test',
+              false
+            );
+            setBanner('Saved test alert in Notification Center.', 'warn');
+          }
+        } catch (err) {
+          this.pushNotification(
+            'Test Alert (Fallback)',
+            `Could not invoke system prompt (${err.message}); using in-app alert.`,
+            'Test',
+            false
+          );
+          setBanner('Test alert added to Notification Center.', 'info');
+        }
+        saveAndRender(true);
+      },
+
+      sendTestReminderNow() {
+        const mins = Number(appState.scheduledReminderMinutes || 30);
+        this.pushNotification(
+          `Scheduled Reminder (${mins}m Lead)`,
+          `Reminder check for ${appState.studentName}: review your top pending study task.`,
+          'Schedule',
+          true
+        );
+        setBanner(`Sent ${mins}-minute test reminder to Notification Center.`, 'success');
+        saveAndRender(true);
+      },
+
+      scanTaskDeadlines() {
+        const urgentTasks = (appState.tasks || []).filter(
+          t => !t.completed && Number(t.dueHours) <= 12 && !(appState.notifiedTaskIds || []).includes(t.id)
+        );
+        if (!urgentTasks.length) return false;
+
+        urgentTasks.forEach(task => {
+          appState.notifiedTaskIds = [...(appState.notifiedTaskIds || []), task.id];
+          this.pushNotification(
+            `Upcoming Deadline: ${task.title}`,
+            `${task.subject} (${formatHours(task.hours)}) is due within ${task.dueHours} hour(s).`,
+            'Deadline',
+            true
+          );
+        });
+        return true;
+      },
+
+      markNotificationRead(notifId) {
+        appState.notifications = (appState.notifications || []).map(n =>
+          n.id === notifId ? { ...n, read: true } : n
+        );
+        saveAndRender(true);
+      },
+
+      markAllNotificationsRead() {
+        appState.notifications = (appState.notifications || []).map(n => ({ ...n, read: true }));
+        setBanner('All notifications marked as read.', 'info');
+        saveAndRender(true);
+      },
+
+      clearAllNotifications() {
+        appState.notifications = [];
+        logEvent('NOTIFY_CLEAR', 'Cleared notification history.');
+        setBanner('Notification history cleared.', 'info');
+        saveAndRender(true);
+      },
+
+      setAlertFilter(filterKey) {
+        appState.alertFilter = String(filterKey || 'all');
+        saveAndRender(true);
+      }
+    };
+
+    /* =========================================================================
+       4. SIMULATED REST API SYNC & AI STUDY PLANNER (T4, T6)
+       ========================================================================= */
+
+    const SyncEngine = {
+      async sendTaskToApi(task, delayMs, forceError) {
+        await new Promise(resolve => setTimeout(resolve, Math.max(150, Math.min(2500, Number(delayMs) || 400))));
+        if (forceError) {
+          throw new Error('Simulated REST API 503 error.');
+        }
+        return { ok: true, id: task.id };
+      },
+
+      async runSync(manual = true) {
+        if (!appState.isOnline) {
+          const queued = appState.tasks.filter(t => !t.synced).length;
+          const msg = `Offline mode is ON. ${queued} task(s) remain queued locally.`;
+          logEvent('OFFLINE', msg);
+          setBanner(msg, 'warn');
+          saveAndRender(true);
+          return;
+        }
+
+        const pending = appState.tasks.filter(t => !t.synced);
+        if (pending.length === 0) {
+          appState.lastSyncTime = getNowTimeStr();
+          if (manual) {
+            logEvent('SYNC', 'All tasks already synced.');
+            setBanner('All tasks are already synced.', 'success');
+          }
+          saveAndRender(true);
+          return;
+        }
+
+        appState.isSyncing = true;
+        setBanner(`Syncing ${pending.length} queued task(s)...`, 'info');
+        saveAndRender(true);
+
+        let okCount = 0;
+        let errCount = 0;
+
+        for (const item of pending) {
+          try {
+            await this.sendTaskToApi(item, appState.apiDelayMs, appState.simulateApiError);
+            appState.tasks = appState.tasks.map(t => (t.id === item.id ? { ...t, synced: true } : t));
+            okCount += 1;
+          } catch (err) {
+            errCount += 1;
+            logEvent('SYNC_FAIL', `Failed to sync "${item.title}": ${err.message}`);
+          }
+        }
+
+        appState.isSyncing = false;
+        appState.lastSyncTime = getNowTimeStr();
+
+        if (errCount === 0) {
+          const doneMsg = `Synced ${okCount} task(s) at ${appState.lastSyncTime}.`;
+          logEvent('SYNC_OK', doneMsg);
+          NotificationEngine.pushNotification('Sync Complete', doneMsg, 'Sync', false);
+          setBanner(doneMsg, 'success');
+        } else {
+          const failMsg = `Synced ${okCount}, failed ${errCount}. Disable API Error Simulation to retry.`;
+          NotificationEngine.pushNotification('Sync Warning', failMsg, 'Sync', false);
+          setBanner(failMsg, 'error');
+        }
+
+        saveAndRender(true);
+      }
+    };
+
+    const AiStudyEngine = {
+      createStructuredSteps(topic, subject) {
+        const clean = topic.trim();
+        const subj = subject || 'General';
+        return [
+          {
+            id: makeId('step'),
+            title: `Review core concepts & definitions for "${clean}"`,
+            subject: subj,
+            hours: 1,
+            priority: 'High',
+            dueHours: 12
+          },
+          {
+            id: makeId('step'),
+            title: `Study worked examples & key patterns in "${clean}"`,
+            subject: subj,
+            hours: 1.5,
+            priority: 'High',
+            dueHours: 24
+          },
+          {
+            id: makeId('step'),
+            title: `Solve practice questions on "${clean}" without notes`,
+            subject: subj,
+            hours: 1,
+            priority: 'Medium',
+            dueHours: 36
+          },
+          {
+            id: makeId('step'),
+            title: `Write a concise summary sheet for "${clean}"`,
+            subject: subj,
+            hours: 0.5,
+            priority: 'Low',
+            dueHours: 48
+          }
+        ];
+      },
+
+      async generateBreakdown() {
+        const topicInput = byId('aiTopicInput');
+        const subjInput = byId('aiSubjectInput');
+        const keyInput = byId('geminiKeyInput');
+
+        const topic = (topicInput ? topicInput.value : appState.aiTopic).trim();
+        const subject = subjInput ? subjInput.value : appState.aiSubject;
+        const apiKey = (keyInput ? keyInput.value : appState.geminiApiKey).trim();
+
+        appState.aiTopic = topic;
+        appState.aiSubject = subject;
+        appState.geminiApiKey = apiKey;
+
+        if (topic.length < 2) {
+          setBanner('Enter a study topic (at least 2 characters).', 'error');
+          saveAndRender(true);
+          return;
+        }
+
+        appState.aiLoading = true;
+        setBanner(`Generating study steps for "${topic}"...`, 'info');
+        saveAndRender(true);
+
+        if (appState.isOnline && apiKey && typeof fetch === 'function') {
+          try {
+            const prompt = `Break down "${topic}" (${subject}) into 4 study subtasks as a JSON array of objects with keys: title, hours (number), priority ("High"|"Medium"|"Low").`;
+            const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`;
+            const resp = await fetch(endpoint, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({
+                contents: [{ parts: [{ text: prompt }] }],
+                generationConfig: { responseMimeType: 'application/json' }
+              })
+            });
+
+            if (resp.ok) {
+              const json = await resp.json();
+              const raw = json?.candidates?.[0]?.content?.parts?.[0]?.text || '[]';
+              const parsed = JSON.parse(raw);
+              if (Array.isArray(parsed) && parsed.length > 0) {
+                appState.aiSteps = parsed.slice(0, 6).map(item => ({
+                  id: makeId('step'),
+                  title: String(item.title || `Study ${topic}`).trim(),
+                  subject: subject || 'General',
+                  hours: Math.max(0.25, Math.min(20, Number(item.hours) || 1)),
+                  priority: ['High', 'Medium', 'Low'].includes(item.priority) ? item.priority : 'Medium',
+                  dueHours: 24
+                }));
+                appState.aiLoading = false;
+                logEvent('AI_GEMINI', `Generated ${appState.aiSteps.length} steps for "${topic}".`);
+                setBanner(`Generated ${appState.aiSteps.length} AI study steps for "${topic}".`, 'success');
+                saveAndRender(true);
+                return;
+              }
+            }
+          } catch (err) {
+            logEvent('AI_FALLBACK', `Using built-in study planner (${err.message}).`);
+          }
+        }
+
+        appState.aiSteps = this.createStructuredSteps(topic, subject);
+        appState.aiLoading = false;
+        logEvent('AI_PLAN', `Generated ${appState.aiSteps.length} study steps for "${topic}".`);
+        setBanner(`Generated ${appState.aiSteps.length} study steps for "${topic}".`, 'success');
+        saveAndRender(true);
+      },
+
+      addStepToTasks(index) {
+        const step = appState.aiSteps[index];
+        if (!step) return;
+        const created = {
+          id: makeId('task'),
+          title: step.title,
+          subject: step.subject || 'General',
+          hours: Number(step.hours) || 1,
+          priority: step.priority || 'Medium',
+          dueHours: Number(step.dueHours) || 24,
+          completed: false,
+          synced: Boolean(appState.isOnline)
+        };
+        appState.tasks = [created, ...appState.tasks];
+        appState.activeTab = 'tasks';
+        logEvent('STEP_ADDED', `Added AI step "${created.title}" to Tasks.`);
+        setBanner(created.synced ? 'Study step added & synced!' : 'Study step added offline (queued).', 'success');
+        saveAndRender(true);
+        if (appState.isOnline) SyncEngine.runSync(false);
+      }
+    };
+
+    /* =========================================================================
+       5. FOCUS TIMER, AMBIENT AUDIO & SCREEN LOCK ENGINE (T6)
+       ========================================================================= */
+
+    const WellnessEngine = {
+      focusInterval: null,
+      lockInterval: null,
+      screenInterval: null,
+      audioContext: null,
+      audioChain: [],
+
+      startScreenTracker() {
+        if (this.screenInterval) clearInterval(this.screenInterval);
+        this.screenInterval = setInterval(() => {
+          const today = getTodayDateStr();
+          if (appState.screenDate !== today) {
+            appState.screenDate = today;
+            appState.screenSecondsToday = 0;
+          }
+          appState.screenSecondsToday = Number(appState.screenSecondsToday || 0) + 1;
+
+          const minsUsed = Math.floor(appState.screenSecondsToday / 60);
+          const minsLimit = Number(appState.dailyScreenLimitMin || 120);
+
+          if (minsUsed > 0 && minsUsed === minsLimit && !appState.lockActive) {
+            NotificationEngine.pushNotification(
+              'Daily Screen Limit Reached',
+              `You reached your ${minsLimit}-minute daily screen time limit.`,
+              'Screen Lock',
+              true
+            );
+            setBanner(`Daily screen limit (${minsLimit}m) reached.`, 'warn');
+            StorageManager.writeState(appState);
+          } else if (appState.screenSecondsToday % 15 === 0) {
+            StorageManager.writeState(appState);
+          }
+        }, 1000);
+      },
+
+      selectFocusMinutes(mins) {
+        const clean = Math.max(1, Math.min(120, Number(mins) || 25));
+        this.stopFocusTimer(false);
+        appState.focusMinutes = clean;
+        appState.focusRemainingSec = clean * 60;
+        saveAndRender(true);
+      },
+
+      toggleFocusTimer() {
+        if (appState.focusRunning) {
+          this.stopFocusTimer(true);
+          setBanner('Focus timer paused.', 'info');
+          saveAndRender(true);
+          return;
+        }
+
+        appState.focusRunning = true;
+        logEvent('FOCUS_START', `Started ${appState.focusMinutes}-min focus timer.`);
+        if (appState.autoLockOnFocus) {
+          this.engageScreenLock(appState.focusMinutes, false);
+        }
+        saveAndRender(true);
+
+        if (this.focusInterval) clearInterval(this.focusInterval);
+        this.focusInterval = setInterval(() => {
+          if (!appState.focusRunning) {
+            clearInterval(this.focusInterval);
+            this.focusInterval = null;
+            return;
+          }
+          if (appState.focusRemainingSec > 1) {
+            appState.focusRemainingSec -= 1;
+            const readout = byId('focusTimerClock');
+            if (readout) readout.textContent = formatClock(appState.focusRemainingSec);
+          } else {
+            this.stopFocusTimer(false);
+            appState.focusRemainingSec = (Number(appState.focusMinutes) || 25) * 60;
+            appState.focusSessionsDone = Number(appState.focusSessionsDone || 0) + 1;
+            const bonusXp = Math.max(25, Number(appState.focusMinutes || 25) * 2);
+            appState.focusXp = Number(appState.focusXp || 0) + bonusXp;
+            NotificationEngine.pushNotification(
+              'Focus Session Complete',
+              `Earned +${bonusXp} Focus XP! Take a short break.`,
+              'Focus',
+              true
+            );
+            setBanner(`Focus session complete! +${bonusXp} Focus XP.`, 'success');
+            saveAndRender(true);
+          }
+        }, 1000);
+      },
+
+      stopFocusTimer(keepClock) {
+        appState.focusRunning = false;
+        if (this.focusInterval) {
+          clearInterval(this.focusInterval);
+          this.focusInterval = null;
+        }
+        if (!keepClock) {
+          appState.focusRemainingSec = (Number(appState.focusMinutes) || 25) * 60;
+        }
+      },
+
+      resetFocusTimer() {
+        this.stopFocusTimer(false);
+        setBanner('Focus timer reset.', 'info');
+        saveAndRender(true);
+      },
+
+      stopAudio() {
+        this.audioChain.forEach(node => {
+          try {
+            if (typeof node.stop === 'function') node.stop();
+            if (typeof node.disconnect === 'function') node.disconnect();
+          } catch (_) {}
+        });
+        this.audioChain = [];
+        appState.audioPlaying = false;
+      },
+
+      startAudio() {
+        this.stopAudio();
+        try {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (!AudioCtx) {
+            setBanner('Audio playback is unavailable in this browser.', 'warn');
+            saveAndRender(true);
+            return;
+          }
+          if (!this.audioContext) {
+            this.audioContext = new AudioCtx();
+          }
+          if (this.audioContext.state === 'suspended' && typeof this.audioContext.resume === 'function') {
+            this.audioContext.resume();
+          }
+
+          const gain = this.audioContext.createGain();
+          gain.gain.value = Math.max(0.02, Math.min(0.7, Number(appState.audioVolume || 0.25)));
+          gain.connect(this.audioContext.destination);
+
+          if (appState.audioTrack === 'rain') {
+            const sampleCount = this.audioContext.sampleRate * 2;
+            const buffer = this.audioContext.createBuffer(1, sampleCount, this.audioContext.sampleRate);
+            const samples = buffer.getChannelData(0);
+            let b0 = 0, b1 = 0, b2 = 0;
+            for (let i = 0; i < sampleCount; i++) {
+              const white = Math.random() * 2 - 1;
+              b0 = 0.997 * b0 + white * 0.029;
+              b1 = 0.985 * b1 + white * 0.032;
+              b2 = 0.950 * b2 + white * 0.048;
+              samples[i] = (b0 + b1 + b2 + white * 0.18) * 0.22;
+            }
+            const source = this.audioContext.createBufferSource();
+            source.buffer = buffer;
+            source.loop = true;
+
+            const lowpass = this.audioContext.createBiquadFilter();
+            lowpass.type = 'lowpass';
+            lowpass.frequency.value = 1150;
+
+            source.connect(lowpass);
+            lowpass.connect(gain);
+            source.start();
+            this.audioChain = [source, lowpass, gain];
+          } else if (appState.audioTrack === 'lofi') {
+            const lowpass = this.audioContext.createBiquadFilter();
+            lowpass.type = 'lowpass';
+            lowpass.frequency.value = 640;
+            lowpass.connect(gain);
+
+            const tones = [130.81, 196.0, 329.63].map(freq => {
+              const osc = this.audioContext.createOscillator();
+              osc.type = 'sine';
+              osc.frequency.value = freq;
+              osc.connect(lowpass);
+              osc.start();
+              return osc;
+            });
+            this.audioChain = [...tones, lowpass, gain];
+          } else {
+            const oscA = this.audioContext.createOscillator();
+            const oscB = this.audioContext.createOscillator();
+            oscA.type = 'sine';
+            oscB.type = 'sine';
+            oscA.frequency.value = 174;
+            oscB.frequency.value = 184;
+            oscA.connect(gain);
+            oscB.connect(gain);
+            oscA.start();
+            oscB.start();
+            this.audioChain = [oscA, oscB, gain];
+          }
+
+          appState.audioPlaying = true;
+        } catch (err) {
+          appState.audioPlaying = false;
+          setBanner(`Could not start relaxing sound (${err.message}).`, 'warn');
+        }
+      },
+
+      toggleAudio() {
+        if (appState.audioPlaying) {
+          this.stopAudio();
+          setBanner('Relaxing sound paused.', 'info');
+          saveAndRender(true);
+        } else {
+          this.startAudio();
+          if (appState.audioPlaying) {
+            logEvent('AUDIO_PLAY', `Started ${appState.audioTrack} soundscape.`);
+            setBanner(`Playing ${appState.audioTrack} study soundscape.`, 'success');
+            saveAndRender(true);
+          }
+        }
+      },
+
+      setAudioVolume(value) {
+        const vol = Math.max(0.05, Math.min(0.65, Number(value) || 0.25));
+        appState.audioVolume = vol;
+        try {
+          const last = this.audioChain[this.audioChain.length - 1];
+          if (last && last.gain) last.gain.value = vol;
+        } catch (_) {}
+        StorageManager.writeState(appState);
+      },
+
+      engageScreenLock(minutes, announce = true) {
+        const mins = Math.max(1, Math.min(180, Number(minutes) || appState.lockMinutes || 15));
+        appState.lockMinutes = mins;
+        appState.lockRemainingSec = mins * 60;
+        appState.lockActive = true;
+        appState.lockError = '';
+        logEvent('SCREEN_LOCK', `Screen time lock enabled for ${mins} minute(s).`);
+        if (announce) {
+          setBanner(`Screen time lock active for ${mins} minute(s).`, 'warn');
+        }
+        RenderEngine.renderLockScreen();
+
+        if (this.lockInterval) clearInterval(this.lockInterval);
+        this.lockInterval = setInterval(() => {
+          if (!appState.lockActive) {
+            clearInterval(this.lockInterval);
+            this.lockInterval = null;
+            return;
+          }
+          if (appState.lockRemainingSec > 1) {
+            appState.lockRemainingSec -= 1;
+            const clockEl = byId('lockScreenClock');
+            if (clockEl) clockEl.textContent = formatClock(appState.lockRemainingSec);
+          } else {
+            this.releaseScreenLock('Screen time lock finished! Welcome back.', 'success');
+          }
+        }, 1000);
+      },
+
+      releaseScreenLock(msg, kind = 'info') {
+        appState.lockActive = false;
+        appState.lockRemainingSec = 0;
+        appState.lockError = '';
+        if (this.lockInterval) {
+          clearInterval(this.lockInterval);
+          this.lockInterval = null;
+        }
+        RenderEngine.renderLockScreen();
+        if (msg) {
+          setBanner(msg, kind);
+          saveAndRender(true);
+        }
+      },
+
+      unlockWithPin() {
+        const pinField = byId('lockPinEntry');
+        const entered = (pinField ? pinField.value : '').trim();
+        const expected = String(appState.lockPin || APP_CONFIG.defaultPin).trim();
+        if (entered === expected) {
+          logEvent('SCREEN_UNLOCK', 'Unlocked screen with PIN.');
+          this.releaseScreenLock('Screen unlocked.', 'info');
+        } else {
+          appState.lockError = `Wrong PIN. Default PIN is ${expected}.`;
+          RenderEngine.renderLockScreen();
+        }
+      }
+    };
+
+    /* =========================================================================
+       6. APPLICATION ACTIONS, GALLERY AVATAR & PEER COMPETITION
+       ========================================================================= */
+
+    const AppController = {
+      selectTab(tabId) {
+        const allowed = ['tasks', 'ai', 'compete', 'relax', 'alerts', 'role'];
+        appState.activeTab = allowed.includes(tabId) ? tabId : 'tasks';
+        appState.editingTaskId = null;
+        setBanner('', 'info');
+        saveAndRender(true);
+      },
+
+      clearBanner() {
+        setBanner('', 'info');
+        saveAndRender(true);
+      },
+
+      toggleDarkTheme() {
+        appState.darkMode = !appState.darkMode;
+        saveAndRender(true);
+      },
+
+      handleGalleryPhotoSelection(inputEl) {
+        const file = inputEl && inputEl.files && inputEl.files[0];
+        if (!file) {
+          setBanner('No image selected.', 'warn');
+          saveAndRender(true);
+          return;
+        }
+        if (!file.type || !file.type.startsWith('image/')) {
+          setBanner('Please choose a valid image file from your gallery.', 'error');
+          saveAndRender(true);
+          return;
+        }
+        resizeGalleryImage(
+          file,
+          320,
+          0.82,
+          (dataUrl) => {
+            if (dataUrl.length > APP_CONFIG.maxDataUrlChars) {
+              setBanner('Selected image is too large; choose a smaller photo.', 'warn');
+              saveAndRender(true);
+              return;
+            }
+            appState.avatarDataUrl = dataUrl;
+            logEvent('AVATAR_UPLOAD', `Updated profile photo (${file.name || 'gallery image'}).`);
+            setBanner('Profile photo updated from gallery!', 'success');
+            saveAndRender(true);
+          },
+          (errMsg) => {
+            setBanner(`Gallery upload error: ${errMsg}`, 'error');
+            saveAndRender(true);
+          }
+        );
+      },
+
+      removeGalleryPhoto() {
+        appState.avatarDataUrl = '';
+        const inputEl = byId('galleryPhotoInput');
+        if (inputEl) inputEl.value = '';
+        logEvent('AVATAR_REMOVE', 'Removed profile photo.');
+        setBanner('Profile photo removed.', 'info');
+        saveAndRender(true);
+      },
+
+      setPeerSort(sortMode) {
+        appState.peerSort = ['xp', 'hours', 'streak'].includes(sortMode) ? sortMode : 'xp';
+        saveAndRender(true);
+      },
+
+      setPeerSearch(query) {
+        appState.peerSearch = String(query || '');
+        StorageManager.writeState(appState);
+        RenderEngine.renderCurrentView();
+      },
+
+      inspectPeer(peerId) {
+        appState.selectedPeerId = String(peerId || '');
+        saveAndRender(true);
+      },
+
+      logStudySprintToCompete() {
+        const sprintHours = 1;
+        const sprintXp = 40;
+        appState.focusXp = Number(appState.focusXp || 0) + sprintXp;
+        appState.focusSessionsDone = Number(appState.focusSessionsDone || 0) + 1;
+
+        appState.peers = (appState.peers || []).map((peer, idx) => {
+          if (idx === 0) {
+            return {
+              ...peer,
+              xp: Number(peer.xp || 0) + 15,
+              studyHours: Number(((Number(peer.studyHours) || 0) + 0.5).toFixed(1))
+            };
+          }
+          return peer;
+        });
+
+        logEvent('SPRINT_COMPETE', `Logged +${sprintHours}h study sprint (+${sprintXp} XP).`);
+        NotificationEngine.pushNotification(
+          'Leaderboard Sprint Logged (+40 XP)',
+          'Your XP and focus sessions increased. Check your rank in Peers!',
+          'Competition',
+          false
+        );
+        setBanner(`Logged +${sprintHours}h study sprint (+${sprintXp} XP) to compete!`, 'success');
+        saveAndRender(true);
+      },
+
+      challengePeer(peerId) {
+        const peer = (appState.peers || []).find(p => p.id === peerId);
+        if (!peer) return;
+        appState.selectedPeerId = peer.id;
+        const me = getCurrentUserMetrics();
+        const xpGap = Number(peer.xp || 0) - me.xp;
+        const statusMsg = xpGap > 0
+          ? `Challenge set against ${peer.name}: earn ${xpGap + 10} XP to pass them!`
+          : `You are ahead of ${peer.name} by ${Math.abs(xpGap)} XP! Hold your lead.`;
+
+        logEvent('PEER_CHALLENGE', statusMsg);
+        NotificationEngine.pushNotification(`Challenge vs ${peer.name}`, statusMsg, 'Competition', false);
+        setBanner(statusMsg, 'info');
+        saveAndRender(true);
+      },
+
+      nextOnboardingStep() {
+        const step = Number(appState.onboardingStep || 1) + 1;
+        if (step > 3) {
+          appState.onboarded = true;
+          logEvent('ONBOARD', 'Completed onboarding.');
+          setBanner('Onboarding complete! Welcome to Asset AI.', 'success');
+        } else {
+          appState.onboardingStep = step;
+        }
+        saveAndRender(true);
+      },
+
+      skipOnboarding() {
+        appState.onboarded = true;
+        setBanner('Onboarding skipped.', 'info');
+        saveAndRender(true);
+      },
+
+      showOnboardingAgain() {
+        appState.onboarded = false;
+        appState.onboardingStep = 1;
+        appState.activeTab = 'tasks';
+        saveAndRender(true);
+      },
+
+      addTask() {
+        const titleField = byId('taskTitleInput');
+        const subjField = byId('taskSubjectInput');
+        const hoursField = byId('taskHoursInput');
+        const prioField = byId('taskPriorityInput');
+        const dueField = byId('taskDueInput');
+        const errBox = byId('taskValidationMessage');
+
+        const title = (titleField ? titleField.value : '').trim();
+        const subject = subjField ? subjField.value : 'General';
+        const hours = Number(hoursField ? hoursField.value : 0);
+        const priority = prioField ? prioField.value : 'Medium';
+        const dueHours = Number(dueField ? dueField.value : 24) || 24;
+
+        const failValidation = (text) => {
+          if (errBox) {
+            errBox.textContent = text;
+            errBox.style.display = 'block';
+          }
+        };
+
+        if (title.length < 3) {
+          failValidation('Task title must be at least 3 characters.');
+          return;
+        }
+        if (!subject || !subject.trim()) {
+          failValidation('Please choose a subject.');
+          return;
+        }
+        if (Number.isNaN(hours) || hours < APP_CONFIG.minHours || hours > APP_CONFIG.maxHours) {
+          failValidation(`Hours must be between ${APP_CONFIG.minHours} and ${APP_CONFIG.maxHours}.`);
+          return;
+        }
+
+        if (errBox) errBox.style.display = 'none';
+
+        const prefix = appState.role === 'Mentor' && !title.startsWith('[Milestone]') ? '[Milestone] ' : '';
+        const newTask = {
+          id: makeId('task'),
+          title: prefix + title,
+          subject: subject.trim(),
+          hours,
+          priority: ['High', 'Medium', 'Low'].includes(priority) ? priority : 'Medium',
+          dueHours,
+          completed: false,
+          synced: Boolean(appState.isOnline)
+        };
+
+        appState.tasks = [newTask, ...appState.tasks];
+        logEvent(newTask.synced ? 'ADD_SYNC' : 'ADD_QUEUE', `Added "${newTask.title}" (${newTask.subject}, ${formatHours(newTask.hours)}).`);
+
+        if (dueHours <= 12) {
+          appState.notifiedTaskIds = [...(appState.notifiedTaskIds || []), newTask.id];
+          NotificationEngine.pushNotification(
+            `Urgent Task Added: ${newTask.title}`,
+            `Due in ${dueHours}h (${newTask.subject}).`,
+            'Deadline',
+            true
+          );
+        }
+
+        setBanner(
+          newTask.synced ? 'Task added & synced!' : 'Task saved offline (queued for sync).',
+          newTask.synced ? 'success' : 'warn'
+        );
+        saveAndRender(true);
+        if (appState.isOnline) SyncEngine.runSync(false);
+      },
+
+      startEditTask(taskId) {
+        appState.editingTaskId = taskId;
+        RenderEngine.renderTaskSectionOnly();
+      },
+
+      cancelEditTask() {
+        appState.editingTaskId = null;
+        RenderEngine.renderTaskSectionOnly();
+      },
+
+      saveTaskEdit(taskId) {
+        const titleEl = byId('editTitleBox');
+        const hoursEl = byId('editHoursBox');
+        const dueEl = byId('editDueBox');
+        const prioEl = byId('editPriorityBox');
+
+        const title = (titleEl ? titleEl.value : '').trim();
+        const hours = Number(hoursEl ? hoursEl.value : 0);
+        const dueHours = Math.max(1, Math.min(720, Number(dueEl ? dueEl.value : 24) || 24));
+        const priority = prioEl ? prioEl.value : 'Medium';
+
+        if (title.length < 3) {
+          setBanner('Edited title must be at least 3 characters.', 'error');
+          saveAndRender(true);
+          return;
+        }
+        if (Number.isNaN(hours) || hours < APP_CONFIG.minHours || hours > APP_CONFIG.maxHours) {
+          setBanner(`Edited hours must be between ${APP_CONFIG.minHours} and ${APP_CONFIG.maxHours}.`, 'error');
+          saveAndRender(true);
+          return;
+        }
+
+        appState.tasks = appState.tasks.map(t =>
+          t.id === taskId ? { ...t, title, hours, dueHours, priority, synced: Boolean(appState.isOnline) } : t
+        );
+        appState.editingTaskId = null;
+        logEvent('EDIT_TASK', `Updated task "${title}".`);
+        setBanner(appState.isOnline ? 'Task updated & synced.' : 'Task updated offline (queued).', 'success');
+        saveAndRender(true);
+        if (appState.isOnline) SyncEngine.runSync(false);
+      },
+
+      toggleTaskDone(taskId) {
+        let completedNow = false;
+        appState.tasks = appState.tasks.map(t => {
+          if (t.id !== taskId) return t;
+          const next = !t.completed;
+          if (next) completedNow = true;
+          return { ...t, completed: next, synced: Boolean(appState.isOnline) };
+        });
+
+        if (completedNow) {
+          appState.focusXp = Number(appState.focusXp || 0) + 15;
+          NotificationEngine.pushNotification(
+            'Task Completed (+15 XP)',
+            'Great job! Your leaderboard XP increased.',
+            'Progress',
+            false
+          );
+        }
+
+        logEvent('TOGGLE_TASK', `Toggled task ${taskId}.`);
+        setBanner(
+          completedNow
+            ? `Task completed (+15 XP)! ${appState.isOnline ? 'Synced.' : 'Queued offline.'}`
+            : `Task marked pending. ${appState.isOnline ? 'Synced.' : 'Queued offline.'}`,
+          'info'
+        );
+        saveAndRender(true);
+        if (appState.isOnline) SyncEngine.runSync(false);
+      },
+
+      removeTask(taskId) {
+        appState.tasks = appState.tasks.filter(t => t.id !== taskId);
+        if (appState.editingTaskId === taskId) appState.editingTaskId = null;
+        logEvent('DEL_TASK', `Deleted task ${taskId}.`);
+        setBanner('Task deleted.', 'info');
+        saveAndRender(true);
+      },
+
+      clearFinishedTasks() {
+        const before = appState.tasks.length;
+        appState.tasks = appState.tasks.filter(t => !t.completed);
+        const removed = before - appState.tasks.length;
+        logEvent('CLEAR_DONE', `Cleared ${removed} finished task(s).`);
+        setBanner(removed > 0 ? `Cleared ${removed} finished task(s).` : 'No finished tasks to clear.', 'info');
+        saveAndRender(true);
+      },
+
+      updateSearch(query) {
+        appState.searchText = String(query || '');
+        StorageManager.writeState(appState);
+        RenderEngine.renderTaskSectionOnly();
+      },
+
+      updateSubjectFilter(subj) {
+        appState.subjectFilter = String(subj || 'ALL');
+        saveAndRender(true);
+      },
+
+      updateSort(sortBy) {
+        appState.taskSort = String(sortBy || 'priority');
+        saveAndRender(true);
+      },
+
+      updateTaskFilter(filterKey) {
+        appState.taskFilter = String(filterKey || 'all');
+        saveAndRender(true);
+      },
+
+      nextTip() {
+        const count = BUILTIN_TIPS.length + (appState.customTips || []).length;
+        appState.tipIndex = (Number(appState.tipIndex || 0) + 1) % Math.max(1, count);
+        saveAndRender(true);
+      },
+
+      addTip() {
+        const field = byId('newTipField');
+        const body = (field ? field.value : '').trim();
+        if (body.length < 5) {
+          setBanner('Enter a study tip (at least 5 characters).', 'error');
+          saveAndRender(true);
+          return;
+        }
+        appState.customTips = [
+          ...(appState.customTips || []),
+          { id: makeId('tip'), title: 'Custom Tip', category: 'My Habit', detail: body }
+        ];
+        appState.tipIndex = BUILTIN_TIPS.length + appState.customTips.length - 1;
+        logEvent('TIP_SAVED', 'Saved a new custom study tip.');
+        setBanner('Study tip saved!', 'success');
+        saveAndRender(true);
+      },
+
+      addRule() {
+        const nameEl = byId('ruleNameField');
+        const catEl = byId('ruleCategoryField');
+        const name = (nameEl ? nameEl.value : '').trim();
+        const category = catEl ? catEl.value : 'Social Feed';
+        if (name.length < 2) {
+          setBanner('Enter a distraction or app name (at least 2 characters).', 'error');
+          saveAndRender(true);
+          return;
+        }
+        appState.distractionRules = [
+          { id: makeId('rule'), name, category, active: true },
+          ...(appState.distractionRules || [])
+        ];
+        logEvent('RULE_ADD', `Added distraction rule "${name}".`);
+        setBanner(`Added distraction rule "${name}".`, 'success');
+        saveAndRender(true);
+      },
+
+      toggleRule(ruleId) {
+        appState.distractionRules = (appState.distractionRules || []).map(r =>
+          r.id === ruleId ? { ...r, active: !r.active } : r
+        );
+        saveAndRender(true);
+      },
+
+      deleteRule(ruleId) {
+        appState.distractionRules = (appState.distractionRules || []).filter(r => r.id !== ruleId);
+        setBanner('Distraction rule removed.', 'info');
+        saveAndRender(true);
+      },
+
+      addNote() {
+        const titleEl = byId('noteTitleField');
+        const subjEl = byId('noteSubjectField');
+        const bodyEl = byId('noteBodyField');
+
+        const title = (titleEl ? titleEl.value : '').trim();
+        const subject = subjEl ? subjEl.value : 'General';
+        const body = (bodyEl ? bodyEl.value : '').trim();
+
+        if (title.length < 2 || body.length < 4) {
+          setBanner('Enter a note title (2+ chars) and note text (4+ chars).', 'error');
+          saveAndRender(true);
+          return;
+        }
+
+        appState.notes = [
+          { id: makeId('note'), title, subject, body, date: getTodayDateStr() },
+          ...(appState.notes || [])
+        ];
+        logEvent('NOTE_ADD', `Added revision note "${title}".`);
+        setBanner('Revision note saved!', 'success');
+        saveAndRender(true);
+      },
+
+      deleteNote(noteId) {
+        appState.notes = (appState.notes || []).filter(n => n.id !== noteId);
+        setBanner('Note deleted.', 'info');
+        saveAndRender(true);
+      },
+
+      saveProfile() {
+        const nameEl = byId('userNameField');
+        const emailEl = byId('userEmailField');
+        const roleEl = byId('userRoleField');
+        const goalEl = byId('weeklyGoalField');
+        const noteEl = byId('mentorNoteField');
+
+        const name = (nameEl ? nameEl.value : '').trim();
+        const email = (emailEl ? emailEl.value : '').trim();
+        const role = roleEl && roleEl.value === 'Mentor' ? 'Mentor' : 'Student';
+        const goalHours = Math.max(1, Math.min(80, Number(goalEl ? goalEl.value : appState.weeklyGoalHours) || 12));
+        const note = (noteEl ? noteEl.value : '').trim();
+
+        if (name.length < 2) {
+          setBanner('Name must be at least 2 characters.', 'error');
+          saveAndRender(true);
+          return;
+        }
+
+        appState.studentName = name;
+        appState.studentEmail = email || appState.studentEmail;
+        appState.role = role;
+        appState.weeklyGoalHours = goalHours;
+        if (note) appState.mentorNote = note;
+
+        logEvent('PROFILE_SAVE', `Saved profile (${appState.studentName} • ${appState.role}).`);
+        setBanner(`Saved profile (${appState.studentName} • ${appState.role}).`, 'success');
+        saveAndRender(true);
+      },
+
+      toggleNetwork() {
+        appState.isOnline = !appState.isOnline;
+        const queued = appState.tasks.filter(t => !t.synced).length;
+        const msg = appState.isOnline
+          ? `Switched to ONLINE (${queued} queued task(s)).`
+          : 'Switched to OFFLINE. New changes will queue locally.';
+        logEvent('NET_TOGGLE', msg);
+        NotificationEngine.pushNotification(
+          appState.isOnline ? 'Connection Restored' : 'Offline Mode Enabled',
+          msg,
+          'Sync',
+          false
+        );
+        setBanner(msg, appState.isOnline ? 'success' : 'warn');
+        saveAndRender(true);
+
+        if (appState.isOnline && queued > 0) {
+          SyncEngine.runSync(false);
+        }
+      },
+
+      toggleSimulatedFailure() {
+        appState.simulateApiError = !appState.simulateApiError;
+        setBanner(
+          appState.simulateApiError
+            ? 'API error simulation is ON.'
+            : 'API error simulation is OFF.',
+          appState.simulateApiError ? 'warn' : 'info'
+        );
+        saveAndRender(true);
+      },
+
+      composeSummary() {
+        const usedMin = Math.floor((appState.screenSecondsToday || 0) / 60);
+        const doneCount = appState.tasks.filter(t => t.completed).length;
+        const lines = [
+          `${APP_CONFIG.name} (${APP_CONFIG.projectCode}) - ${appState.studentName} (${appState.role})`,
+          `Completed: ${doneCount}/${appState.tasks.length} | Streak: ${Number(appState.streakDays || 1)}d | XP: ${Number(appState.focusXp || 0)}`,
+          `Screen Time: ${usedMin}m/${Number(appState.dailyScreenLimitMin || 120)}m | Mode: ${appState.isOnline ? 'Online' : 'Offline'}`,
+          'Tasks:',
+          ...appState.tasks.map(t =>
+            `- [${t.completed ? 'DONE' : 'TODO'}] ${t.title} | ${t.subject} | ${formatHours(t.hours)} | ${t.priority} | ${t.synced ? 'Synced' : 'Queued'}`
+          )
+        ];
+        return lines.join('\n');
+      },
+
+      copyTaskSummary() {
+        const text = this.composeSummary();
+        appState.summaryText = text;
+
+        let didCopy = false;
+        try {
+          if (typeof document !== 'undefined' && typeof document.execCommand === 'function') {
+            const helperBox = document.createElement('textarea');
+            helperBox.value = text;
+            helperBox.setAttribute('readonly', '');
+            helperBox.style.position = 'fixed';
+            helperBox.style.top = '0';
+            helperBox.style.left = '0';
+            helperBox.style.opacity = '0.01';
+            document.body.appendChild(helperBox);
+            helperBox.focus();
+            helperBox.select();
+            helperBox.setSelectionRange(0, text.length);
+            didCopy = Boolean(document.execCommand('copy'));
+            document.body.removeChild(helperBox);
+          }
+        } catch (_) {
+          didCopy = false;
+        }
+
+        if (!didCopy && typeof navigator !== 'undefined' && navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+          try {
+            navigator.clipboard.writeText(text);
+            didCopy = true;
+          } catch (_) {
+            didCopy = false;
+          }
+        }
+
+        if (didCopy) {
+          logEvent('COPY_SUMMARY', 'Copied Asset AI task summary to clipboard.');
+          setBanner('Task summary copied! Preview box shown below.', 'success');
+        } else {
+          logEvent('SHOW_SUMMARY', 'Displayed task summary in preview box.');
+          setBanner('Summary ready below — tap inside the box to select and copy.', 'warn');
+        }
+        saveAndRender(true);
+      },
+
+      hideSummaryPreview() {
+        appState.summaryText = '';
+        saveAndRender(true);
+      },
+
+      resetAll() {
+        WellnessEngine.stopFocusTimer(false);
+        WellnessEngine.stopAudio();
+        WellnessEngine.releaseScreenLock('', 'info');
+        StorageManager.clearState();
+        appState = createDefaultState();
+        appState.onboarded = true;
+        NotificationEngine.refreshPermissionState();
+        logEvent('RESET_ALL', 'Reset Asset AI state to defaults.');
+        setBanner('Reset all sample data.', 'success');
+        saveAndRender(true);
+      }
+    };
+
+    /* =========================================================================
+       7. SHARED UI BLOCKS, APPEARANCE STUDIO & SCREEN VIEWS (T1–T6)
+       ========================================================================= */
+
+    const SharedBlocks = {
+      avatarMarkup(name, dataUrl, sizeClass = '') {
+        const safeName = escapeText(name || 'User');
+        const initials = escapeText(getInitials(name));
+        if (dataUrl && String(dataUrl).startsWith('data:image/')) {
+          return `
+            <span class="avatar-frame ${sizeClass}">
+              <img src="${escapeText(dataUrl)}" alt="${safeName} avatar" onerror="this.style.display='none'; this.parentNode.textContent='${initials}';" />
+            </span>
+          `;
+        }
+        return `<span class="avatar-frame ${sizeClass}">${initials}</span>`;
+      },
+
+      banner() {
+        if (!appState.banner || !appState.banner.message) return '';
+        const clsMap = {
+          info: 'alert-info',
+          success: 'alert-success',
+          warn: 'alert-warn',
+          error: 'alert-error'
+        };
+        const cls = clsMap[appState.banner.kind] || 'alert-info';
+        return `
+          <div class="alert-banner ${cls}" role="status">
+            <span>${escapeText(appState.banner.message)}</span>
+            <button type="button" class="btn-secondary btn-compact" onclick="AppController.clearBanner()">Close</button>
+          </div>
+        `;
+      },
+
+      capabilityNote() {
+        if (!appState.capabilityWarning) return '';
+        return `
+          <div class="alert-banner alert-warn">
+            <span>${escapeText(appState.capabilityWarning)}</span>
+          </div>
+        `;
+      },
+
+      appearanceStudioCard(isQuickDrawer = false) {
+        const swatchButtons = BACKGROUND_THEMES.map(theme => {
+          const active = appState.bgPresetId === theme.id;
+          return `
+            <button
+              type="button"
+              class="swatch-btn ${active ? 'swatch-active' : ''}"
+              onclick="AppearanceEngine.selectBackgroundPreset('${escapeJsArg(theme.id)}')"
+            >
+              <span class="swatch-circle" style="background:${escapeText(theme.swatch)};"></span>
+              <span>${escapeText(theme.label)}</span>
+            </button>
+          `;
+        }).join('');
+
+        return `
+          <section class="surface-card surface-card-highlight">
+            <div class="row-between">
+              <h2>Appearance & Wallpaper Studio</h2>
+              ${
+                isQuickDrawer
+                  ? `<button type="button" class="btn-secondary btn-compact" onclick="AppearanceEngine.toggleQuickStudio()">Done</button>`
+                  : `<span class="status-chip chip-accent">Customizable UI</span>`
+              }
+            </div>
+            <p>Change background colors, gradients, built-in wallpapers, or upload a wallpaper from your gallery.</p>
+
+            <div class="field-group">
+              <label class="field-label">Background Color & Gradient Themes</label>
+              <div class="swatch-grid">${swatchButtons}</div>
+            </div>
+
+            <div class="grid-two">
+              <div class="field-group">
+                <label class="field-label" for="customBgPicker">Custom Background Color</label>
+                <input
+                  id="customBgPicker"
+                  type="color"
+                  value="${escapeText(appState.customBgHex || '#dbeafe')}"
+                  onchange="AppearanceEngine.setCustomBackgroundColor(this.value)"
+                />
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="wallpaperSelect">Built-in Wallpaper</label>
+                <select id="wallpaperSelect" onchange="AppearanceEngine.selectWallpaperPreset(this.value)">
+                  ${BUILTIN_WALLPAPERS.map(wp => `
+                    <option value="${escapeText(wp.id)}" ${appState.wallpaperPresetId === wp.id ? 'selected' : ''}>${escapeText(wp.label)}</option>
+                  `).join('')}
+                  ${appState.customWallpaperDataUrl ? `<option value="custom_upload" ${appState.wallpaperPresetId === 'custom_upload' ? 'selected' : ''}>Custom Gallery Wallpaper</option>` : ''}
+                </select>
+              </div>
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="galleryWallpaperInput">Upload Wallpaper from Gallery</label>
+              <input
+                id="galleryWallpaperInput"
+                type="file"
+                accept="image/*"
+                onchange="AppearanceEngine.uploadCustomWallpaper(this)"
+              />
+            </div>
+
+            ${
+              appState.customWallpaperDataUrl
+                ? `<button type="button" class="btn-danger" style="margin-bottom:12px;" onclick="AppearanceEngine.clearCustomWallpaper()">Remove Custom Wallpaper</button>`
+                : ''
+            }
+
+            <label class="field-label" for="cardOpacitySlider">Card Glass Opacity: ${Math.round((appState.cardOpacity || 0.94) * 100)}%</label>
+            <input
+              id="cardOpacitySlider"
+              type="range"
+              min="0.78"
+              max="1"
+              step="0.02"
+              value="${escapeText(appState.cardOpacity || 0.94)}"
+              oninput="AppearanceEngine.setCardOpacity(this.value)"
+            />
+          </section>
+        `;
+      },
+
+      statusStrip() {
+        const queuedCount = appState.tasks.filter(t => !t.synced).length;
+        const unreadAlerts = (appState.notifications || []).filter(n => !n.read).length;
+        return `
+          <div class="chip-row">
+            <span class="status-chip ${appState.role === 'Mentor' ? 'chip-accent' : 'chip-info'}">${escapeText(appState.role)}</span>
+            <span class="status-chip ${appState.isOnline ? 'chip-success' : 'chip-warn'}">${appState.isOnline ? 'Online' : `Offline (${queuedCount})`}</span>
+            <span class="status-chip ${unreadAlerts > 0 ? 'chip-warn' : 'status-chip'}">Alerts: ${unreadAlerts}</span>
+          </div>
+        `;
+      },
+
+      onboardingBox() {
+        if (appState.onboarded) return '';
+        const step = Math.max(1, Math.min(3, Number(appState.onboardingStep || 1)));
+        const steps = {
+          1: {
+            badge: 'Onboarding 1/3 • T1 & T2',
+            heading: `Welcome to ${APP_CONFIG.name} (${APP_CONFIG.projectCode})`,
+            text: 'Customize your background color or gallery wallpaper, upload a profile photo, and switch Student or Mentor roles.',
+            actionLabel: 'Next Step'
+          },
+          2: {
+            badge: 'Onboarding 2/3 • T4 & T5',
+            heading: 'Offline Sync & Notification Center',
+            text: 'Work offline with queued sync, track activity logs, and manage deadline alerts in the Alerts tab.',
+            actionLabel: 'Next Step'
+          },
+          3: {
+            badge: 'Onboarding 3/3 • T6',
+            heading: 'Peer Competition, AI Planner & Screen Lock',
+            text: 'Compete on the Peers leaderboard, break down topics with AI, play relaxing audio, and lock screen time.',
+            actionLabel: 'Start Using Asset AI'
+          }
+        };
+        const cur = steps[step];
+        return `
+          <section class="surface-card surface-card-highlight">
+            <div class="row-between">
+              <span class="status-chip chip-accent">${escapeText(cur.badge)}</span>
+              <button type="button" class="btn-secondary btn-compact" onclick="AppController.skipOnboarding()">Skip</button>
+            </div>
+            <h2>${escapeText(cur.heading)}</h2>
+            <p>${escapeText(cur.text)}</p>
+            <button type="button" class="btn-primary" onclick="AppController.nextOnboardingStep()">${escapeText(cur.actionLabel)}</button>
+          </section>
+        `;
+      },
+
+      overviewCard() {
+        const total = appState.tasks.length;
+        const done = appState.tasks.filter(t => t.completed).length;
+        const pct = total > 0 ? Math.round((done / total) * 100) : 0;
+        const queued = appState.tasks.filter(t => !t.synced).length;
+        const screenMin = Math.floor((appState.screenSecondsToday || 0) / 60);
+        const screenLimit = Number(appState.dailyScreenLimitMin || 120);
+
+        const nextPriorityTask = [...appState.tasks]
+          .filter(t => !t.completed)
+          .sort((a, b) => (PRIORITY_ORDER[a.priority] || 2) - (PRIORITY_ORDER[b.priority] || 2))[0];
+
+        return `
+          <section class="surface-card">
+            <div class="row-between">
+              <span class="brand-pill"><span class="brand-dot"></span> ${escapeText(APP_CONFIG.name)}</span>
+              <div class="action-cluster">
+                <button type="button" class="btn-secondary btn-compact" onclick="AppearanceEngine.toggleQuickStudio()">
+                  Wallpaper / BG
+                </button>
+                <button type="button" class="btn-secondary btn-compact" onclick="AppController.toggleDarkTheme()">
+                  ${appState.darkMode ? 'Light' : 'Dark'}
+                </button>
+              </div>
+            </div>
+
+            <div class="row-between" style="margin-top:8px;">
+              <div class="profile-header-cluster">
+                ${this.avatarMarkup(appState.studentName, appState.avatarDataUrl, '')}
+                <div>
+                  <h1>${escapeText(appState.studentName)}</h1>
+                  <div>${escapeText(APP_CONFIG.projectCode)} • Synced: ${escapeText(appState.lastSyncTime)}</div>
+                </div>
+              </div>
+            </div>
+
+            ${this.capabilityNote()}
+            ${this.statusStrip()}
+            ${this.banner()}
+
+            <div class="metric-grid">
+              <div class="metric-tile">
+                <div class="metric-val">${done}/${total} (${pct}%)</div>
+                <div class="metric-lbl">Done</div>
+              </div>
+              <div class="metric-tile">
+                <div class="metric-val">${Number(appState.streakDays || 1)}d • ${Number(appState.focusXp || 0)} XP</div>
+                <div class="metric-lbl">Streak & XP</div>
+              </div>
+              <div class="metric-tile">
+                <div class="metric-val">${screenMin}/${screenLimit}m</div>
+                <div class="metric-lbl">Screen Time</div>
+              </div>
+            </div>
+
+            <div class="meter-bar">
+              <div class="meter-fill" style="width:${pct}%;"></div>
+            </div>
+
+            <div class="info-callout">
+              ${
+                appState.role === 'Mentor'
+                  ? `<strong>Mentor Mode:</strong> ${escapeText(appState.mentorNote)}`
+                  : nextPriorityTask
+                    ? `<strong>Next Task:</strong> ${escapeText(nextPriorityTask.title)} (${escapeText(nextPriorityTask.subject)} • ${escapeText(nextPriorityTask.priority)} • ${escapeText(formatHours(nextPriorityTask.hours))})`
+                    : `<strong>All Caught Up:</strong> Every study task is completed. Queued items: ${queued}.`
+              }
+            </div>
+          </section>
+          ${appState.showQuickStudio ? this.appearanceStudioCard(true) : ''}
+        `;
+      }
+    };
+
+    const Views = {
+      tasksView() {
+        const subjectChoices = Array.from(new Set([...SUBJECTS, ...appState.tasks.map(t => t.subject)]));
+        const mentorMode = appState.role === 'Mentor';
+
+        return `
+          ${SharedBlocks.onboardingBox()}
+          ${SharedBlocks.overviewCard()}
+
+          <section class="surface-card">
+            <div class="row-between">
+              <h2>${mentorMode ? 'Add Mentor Milestone (T2 & T3)' : 'Add Study Task (T3)'}</h2>
+              <span class="status-chip chip-info">Form Validation</span>
+            </div>
+
+            <div id="taskValidationMessage" class="validation-box" style="display:none;"></div>
+
+            <div class="field-group">
+              <label class="field-label" for="taskTitleInput">Task Title</label>
+              <input id="taskTitleInput" type="text" placeholder="e.g., Revise SQL Joins and Indexing" />
+            </div>
+
+            <div class="grid-two">
+              <div class="field-group">
+                <label class="field-label" for="taskSubjectInput">Subject</label>
+                <select id="taskSubjectInput">
+                  ${subjectChoices.map(s => `<option value="${escapeText(s)}">${escapeText(s)}</option>`).join('')}
+                </select>
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="taskHoursInput">Estimated Hours</label>
+                <input id="taskHoursInput" type="number" step="0.25" min="0.25" max="60" placeholder="e.g., 2" />
+              </div>
+            </div>
+
+            <div class="grid-two">
+              <div class="field-group">
+                <label class="field-label" for="taskPriorityInput">Priority</label>
+                <select id="taskPriorityInput">
+                  <option value="High">High</option>
+                  <option value="Medium" selected>Medium</option>
+                  <option value="Low">Low</option>
+                </select>
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="taskDueInput">Due Window</label>
+                <select id="taskDueInput">
+                  <option value="6">Due in 6 hours</option>
+                  <option value="12">Due in 12 hours (Alert)</option>
+                  <option value="24" selected>Due in 24 hours</option>
+                  <option value="72">Due in 3 days</option>
+                </select>
+              </div>
+            </div>
+
+            <button type="button" class="btn-primary" onclick="AppController.addTask()">
+              ${mentorMode ? 'Add Mentor Milestone' : 'Add Study Task'}
+            </button>
+          </section>
+
+          <section class="surface-card" id="taskListContainer">
+            ${this.taskListMarkup()}
+          </section>
+        `;
+      },
+
+      taskListMarkup() {
+        const q = (appState.searchText || '').trim().toLowerCase();
+        const totalAll = appState.tasks.length;
+        const totalPending = appState.tasks.filter(t => !t.completed).length;
+        const totalDone = appState.tasks.filter(t => t.completed).length;
+        const totalQueued = appState.tasks.filter(t => !t.synced).length;
+
+        const filtered = appState.tasks.filter(t => {
+          if (appState.taskFilter === 'pending' && t.completed) return false;
+          if (appState.taskFilter === 'done' && !t.completed) return false;
+          if (appState.taskFilter === 'queued' && t.synced) return false;
+          if (appState.subjectFilter !== 'ALL' && t.subject !== appState.subjectFilter) return false;
+          if (q) {
+            const combined = `${t.title} ${t.subject} ${t.priority}`.toLowerCase();
+            if (!combined.includes(q)) return false;
+          }
+          return true;
+        });
+
+        const sorted = [...filtered].sort((a, b) => {
+          if (appState.taskSort === 'hours') return (Number(b.hours) || 0) - (Number(a.hours) || 0);
+          if (appState.taskSort === 'due') return (Number(a.dueHours) || 999) - (Number(b.dueHours) || 999);
+          return (PRIORITY_ORDER[a.priority] || 2) - (PRIORITY_ORDER[b.priority] || 2);
+        });
+
+        const filterSubjects = ['ALL', ...Array.from(new Set(appState.tasks.map(t => t.subject)))];
+
+        const rowsHtml = sorted.length === 0
+          ? `<p>No study tasks match your current search or filter.</p>`
+          : sorted.map(task => {
+              if (appState.editingTaskId === task.id) {
+                return `
+                  <div class="list-row" style="flex-direction:column;">
+                    <div class="field-group" style="width:100%;">
+                      <label class="field-label" for="editTitleBox">Task Title</label>
+                      <input id="editTitleBox" type="text" value="${escapeText(task.title)}" />
+                    </div>
+                    <div class="grid-two" style="width:100%;">
+                      <div class="field-group">
+                        <label class="field-label" for="editHoursBox">Hours</label>
+                        <input id="editHoursBox" type="number" step="0.25" min="0.25" max="60" value="${escapeText(task.hours)}" />
+                      </div>
+                      <div class="field-group">
+                        <label class="field-label" for="editDueBox">Due Hours</label>
+                        <input id="editDueBox" type="number" min="1" max="720" value="${escapeText(task.dueHours)}" />
+                      </div>
+                    </div>
+                    <div class="field-group" style="width:100%;">
+                      <label class="field-label" for="editPriorityBox">Priority</label>
+                      <select id="editPriorityBox">
+                        <option value="High" ${task.priority === 'High' ? 'selected' : ''}>High</option>
+                        <option value="Medium" ${task.priority === 'Medium' ? 'selected' : ''}>Medium</option>
+                        <option value="Low" ${task.priority === 'Low' ? 'selected' : ''}>Low</option>
+                      </select>
+                    </div>
+                    <div class="action-cluster">
+                      <button type="button" class="btn-primary btn-compact" onclick="AppController.saveTaskEdit('${escapeJsArg(task.id)}')">Save Changes</button>
+                      <button type="button" class="btn-secondary btn-compact" onclick="AppController.cancelEditTask()">Cancel</button>
+                    </div>
+                  </div>
+                `;
+              }
+
+              const prioChip =
+                task.priority === 'High' ? 'chip-danger' :
+                task.priority === 'Low' ? 'status-chip' : 'chip-info';
+
+              return `
+                <div class="list-row">
+                  <div class="list-row-main" onclick="AppController.toggleTaskDone('${escapeJsArg(task.id)}')">
+                    <div class="list-row-title ${task.completed ? 'list-row-done' : ''}">
+                      ${escapeText(task.title)}
+                    </div>
+                    <div class="chip-row" style="margin-top:8px;margin-bottom:0;">
+                      <span class="status-chip">${escapeText(task.subject)}</span>
+                      <span class="status-chip">${escapeText(formatHours(task.hours))}</span>
+                      <span class="status-chip ${prioChip}">${escapeText(task.priority)}</span>
+                      <span class="status-chip">Due ${escapeText(task.dueHours)}h</span>
+                      <span class="status-chip ${task.synced ? 'chip-success' : 'chip-warn'}">${task.synced ? 'Synced' : 'Queued'}</span>
+                    </div>
+                  </div>
+                  <div class="list-row-actions">
+                    <input
+                      type="checkbox"
+                      aria-label="Mark task completed"
+                      ${task.completed ? 'checked' : ''}
+                      onchange="AppController.toggleTaskDone('${escapeJsArg(task.id)}')"
+                    />
+                    <div class="action-cluster">
+                      <button type="button" class="btn-secondary btn-compact" onclick="AppController.startEditTask('${escapeJsArg(task.id)}')">Edit</button>
+                      <button type="button" class="btn-danger btn-compact" onclick="AppController.removeTask('${escapeJsArg(task.id)}')">Delete</button>
+                    </div>
+                  </div>
+                </div>
+              `;
+            }).join('');
+
+        return `
+          <div class="row-between">
+            <h2>Tasks (${sorted.length})</h2>
+            <button type="button" class="btn-secondary btn-compact" onclick="AppController.clearFinishedTasks()">Clear Done (${totalDone})</button>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="taskSearchBox">Search Tasks</label>
+            <input
+              id="taskSearchBox"
+              type="text"
+              value="${escapeText(appState.searchText)}"
+              placeholder="Search by title, subject, or priority..."
+              oninput="AppController.updateSearch(this.value)"
+            />
+          </div>
+
+          <div class="grid-two">
+            <div class="field-group">
+              <label class="field-label" for="subjectFilterBox">Subject Filter</label>
+              <select id="subjectFilterBox" onchange="AppController.updateSubjectFilter(this.value)">
+                ${filterSubjects.map(s => `<option value="${escapeText(s)}" ${appState.subjectFilter === s ? 'selected' : ''}>${s === 'ALL' ? 'All Subjects' : escapeText(s)}</option>`).join('')}
+              </select>
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="taskSortBox">Sort Order</label>
+              <select id="taskSortBox" onchange="AppController.updateSort(this.value)">
+                <option value="priority" ${appState.taskSort === 'priority' ? 'selected' : ''}>Priority</option>
+                <option value="due" ${appState.taskSort === 'due' ? 'selected' : ''}>Deadline</option>
+                <option value="hours" ${appState.taskSort === 'hours' ? 'selected' : ''}>Hours</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="filter-grid">
+            <button type="button" class="${appState.taskFilter === 'all' ? 'btn-primary' : 'btn-secondary'} btn-compact" onclick="AppController.updateTaskFilter('all')">All (${totalAll})</button>
+            <button type="button" class="${appState.taskFilter === 'pending' ? 'btn-primary' : 'btn-secondary'} btn-compact" onclick="AppController.updateTaskFilter('pending')">Pending (${totalPending})</button>
+            <button type="button" class="${appState.taskFilter === 'done' ? 'btn-primary' : 'btn-secondary'} btn-compact" onclick="AppController.updateTaskFilter('done')">Done (${totalDone})</button>
+            <button type="button" class="${appState.taskFilter === 'queued' ? 'btn-primary' : 'btn-secondary'} btn-compact" onclick="AppController.updateTaskFilter('queued')">Queued (${totalQueued})</button>
+          </div>
+
+          <div>${rowsHtml}</div>
+        `;
+      },
+
+      competeView() {
+        const me = getCurrentUserMetrics();
+        const combined = [me, ...(appState.peers || [])];
+        const q = (appState.peerSearch || '').trim().toLowerCase();
+
+        const filtered = combined.filter(person => {
+          if (!q) return true;
+          return `${person.name} ${person.track}`.toLowerCase().includes(q);
+        });
+
+        const sorted = [...filtered].sort((a, b) => {
+          if (appState.peerSort === 'hours') return (Number(b.studyHours) || 0) - (Number(a.studyHours) || 0);
+          if (appState.peerSort === 'streak') return (Number(b.streakDays) || 0) - (Number(a.streakDays) || 0);
+          return (Number(b.xp) || 0) - (Number(a.xp) || 0);
+        });
+
+        const myRank = sorted.findIndex(p => p.isSelf) + 1;
+        const selectedPeer =
+          (appState.peers || []).find(p => p.id === appState.selectedPeerId) ||
+          (appState.peers || [])[0] ||
+          null;
+
+        const xpDelta = selectedPeer ? me.xp - Number(selectedPeer.xp || 0) : 0;
+        const hoursDelta = selectedPeer ? Number((me.studyHours - Number(selectedPeer.studyHours || 0)).toFixed(1)) : 0;
+        const peerCompletionPct = selectedPeer && Number(selectedPeer.totalTasks) > 0
+          ? Math.round((Number(selectedPeer.completedTasks || 0) / Number(selectedPeer.totalTasks)) * 100)
+          : 0;
+
+        const leaderboardHtml = sorted.length === 0
+          ? `<p>No learners match your search.</p>`
+          : sorted.map((person, index) => {
+              const rankNum = index + 1;
+              const completionRate = Number(person.totalTasks) > 0
+                ? Math.round((Number(person.completedTasks || 0) / Number(person.totalTasks)) * 100)
+                : 0;
+              return `
+                <div class="list-row">
+                  <div class="list-row-main" style="cursor:default;">
+                    <div class="profile-header-cluster">
+                      ${SharedBlocks.avatarMarkup(person.name, person.avatarDataUrl || '', 'avatar-frame-sm')}
+                      <div>
+                        <div class="list-row-title">
+                          #${rankNum} ${escapeText(person.name)} ${person.isSelf ? '(You)' : ''}
+                        </div>
+                        <div>${escapeText(person.track)} • ${completionRate}% tasks (${escapeText(person.completedTasks)}/${escapeText(person.totalTasks)})</div>
+                      </div>
+                    </div>
+                    <div class="chip-row" style="margin-top:8px;margin-bottom:0;">
+                      <span class="status-chip chip-info">${escapeText(person.xp)} XP</span>
+                      <span class="status-chip">${escapeText(formatHours(person.studyHours))}</span>
+                      <span class="status-chip chip-accent">${escapeText(person.streakDays)}d streak</span>
+                    </div>
+                  </div>
+                  <div class="list-row-actions">
+                    ${
+                      person.isSelf
+                        ? `<button type="button" class="btn-primary btn-compact" onclick="AppController.logStudySprintToCompete()">+ Sprint</button>`
+                        : `
+                          <button type="button" class="btn-secondary btn-compact" onclick="AppController.inspectPeer('${escapeJsArg(person.id)}')">Compare</button>
+                          <button type="button" class="btn-primary btn-compact" onclick="AppController.challengePeer('${escapeJsArg(person.id)}')">Challenge</button>
+                        `
+                    }
+                  </div>
+                </div>
+              `;
+            }).join('');
+
+        const comparisonCardHtml = selectedPeer
+          ? `
+            <section class="surface-card surface-card-highlight">
+              <div class="row-between">
+                <h2>Head-to-Head Comparison</h2>
+                <span class="status-chip ${xpDelta >= 0 ? 'chip-success' : 'chip-warn'}">
+                  ${xpDelta >= 0 ? `Ahead by ${xpDelta} XP` : `Behind by ${Math.abs(xpDelta)} XP`}
+                </span>
+              </div>
+
+              <div class="info-callout">
+                <div><strong>You (${escapeText(me.name)}):</strong> ${me.xp} XP • ${escapeText(formatHours(me.studyHours))} • ${me.streakDays}d streak</div>
+                <div style="margin-top:6px;"><strong>Peer (${escapeText(selectedPeer.name)}):</strong> ${escapeText(selectedPeer.xp)} XP • ${escapeText(formatHours(selectedPeer.studyHours))} • ${escapeText(selectedPeer.streakDays)}d streak (${peerCompletionPct}% tasks)</div>
+                <div style="margin-top:6px;"><strong>Hours Difference:</strong> ${hoursDelta >= 0 ? `+${hoursDelta}h ahead` : `${hoursDelta}h behind`} • <strong>Note:</strong> ${escapeText(selectedPeer.focusNote)}</div>
+              </div>
+
+              <div class="meter-bar">
+                <div class="meter-fill" style="width:${peerCompletionPct}%;"></div>
+              </div>
+
+              <button type="button" class="btn-primary" onclick="AppController.challengePeer('${escapeJsArg(selectedPeer.id)}')">
+                Challenge ${escapeText(selectedPeer.name)}
+              </button>
+            </section>
+          `
+          : '';
+
+        return `
+          ${SharedBlocks.banner()}
+
+          <section class="surface-card">
+            <div class="row-between">
+              <h2>Peer Competition & Leaderboard</h2>
+              <span class="status-chip chip-accent">Rank #${myRank > 0 ? myRank : 1}</span>
+            </div>
+            <p>Check other learners' progress, compare XP and study hours, and log sprints to compete.</p>
+
+            <div class="metric-grid">
+              <div class="metric-tile">
+                <div class="metric-val">#${myRank > 0 ? myRank : 1} of ${sorted.length}</div>
+                <div class="metric-lbl">Your Rank</div>
+              </div>
+              <div class="metric-tile">
+                <div class="metric-val">${me.xp} XP</div>
+                <div class="metric-lbl">Your Points</div>
+              </div>
+              <div class="metric-tile">
+                <div class="metric-val">${escapeText(formatHours(me.studyHours))}</div>
+                <div class="metric-lbl">Your Hours</div>
+              </div>
+            </div>
+
+            <button type="button" class="btn-success" onclick="AppController.logStudySprintToCompete()">
+              Log 1h Study Sprint (+40 XP)
+            </button>
+          </section>
+
+          ${comparisonCardHtml}
+
+          <section class="surface-card">
+            <h2>Learner Standings</h2>
+
+            <div class="field-group">
+              <label class="field-label" for="peerSearchBox">Search Learner or Subject</label>
+              <input
+                id="peerSearchBox"
+                type="text"
+                value="${escapeText(appState.peerSearch)}"
+                placeholder="e.g., Ananya or DBMS..."
+                oninput="AppController.setPeerSearch(this.value)"
+              />
+            </div>
+
+            <div class="filter-grid" style="grid-template-columns:repeat(3,1fr);">
+              <button type="button" class="${appState.peerSort === 'xp' ? 'btn-primary' : 'btn-secondary'} btn-compact" onclick="AppController.setPeerSort('xp')">By XP</button>
+              <button type="button" class="${appState.peerSort === 'hours' ? 'btn-primary' : 'btn-secondary'} btn-compact" onclick="AppController.setPeerSort('hours')">By Hours</button>
+              <button type="button" class="${appState.peerSort === 'streak' ? 'btn-primary' : 'btn-secondary'} btn-compact" onclick="AppController.setPeerSort('streak')">By Streak</button>
+            </div>
+
+            <div>${leaderboardHtml}</div>
+          </section>
+        `;
+      },
+
+      aiAndTimerView() {
+        const stepsHtml = appState.aiSteps.length === 0
+          ? `<p>No AI study steps generated yet. Enter a topic above and generate a plan.</p>`
+          : appState.aiSteps.map((st, idx) => `
+              <div class="list-row">
+                <div class="list-row-main" style="cursor:default;">
+                  <div class="list-row-title">${escapeText(st.title)}</div>
+                  <div class="chip-row" style="margin-top:8px;margin-bottom:0;">
+                    <span class="status-chip">${escapeText(st.subject)}</span>
+                    <span class="status-chip">${escapeText(formatHours(st.hours))}</span>
+                    <span class="status-chip ${st.priority === 'High' ? 'chip-danger' : 'chip-info'}">${escapeText(st.priority)}</span>
+                  </div>
+                </div>
+                <button type="button" class="btn-primary btn-compact" onclick="AiStudyEngine.addStepToTasks(${idx})">Add Task</button>
+              </div>
+            `).join('');
+
+        return `
+          ${SharedBlocks.banner()}
+
+          <section class="surface-card surface-card-highlight">
+            <div class="row-between">
+              <h2>Asset AI Study Breakdown (T6)</h2>
+              <span class="status-chip chip-accent">AI Planner</span>
+            </div>
+            <p>Turn any assignment or exam topic into structured study steps.</p>
+
+            <div class="field-group">
+              <label class="field-label" for="aiTopicInput">Topic or Syllabus Goal</label>
+              <input id="aiTopicInput" type="text" value="${escapeText(appState.aiTopic)}" placeholder="e.g., Virtual Memory and Page Replacement" />
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="aiSubjectInput">Subject</label>
+              <select id="aiSubjectInput">
+                ${SUBJECTS.map(s => `<option value="${escapeText(s)}" ${appState.aiSubject === s ? 'selected' : ''}>${escapeText(s)}</option>`).join('')}
+              </select>
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="geminiKeyInput">Optional Gemini API Key</label>
+              <input id="geminiKeyInput" type="password" value="${escapeText(appState.geminiApiKey)}" placeholder="Optional — uses built-in planner if blank" />
+            </div>
+
+            <button type="button" class="btn-accent" ${appState.aiLoading ? 'disabled' : ''} onclick="AiStudyEngine.generateBreakdown()">
+              ${appState.aiLoading ? 'Generating Steps...' : 'Generate Study Steps'}
+            </button>
+          </section>
+
+          <section class="surface-card">
+            <h2>Suggested Study Steps</h2>
+            ${stepsHtml}
+          </section>
+
+          <section class="surface-card">
+            <div class="row-between">
+              <h2>Focus Timer</h2>
+              <span class="status-chip chip-success">${Number(appState.focusSessionsDone || 0)} Sessions</span>
+            </div>
+
+            <div class="preset-grid">
+              ${[15, 25, 45, 60].map(m => `
+                <button type="button" class="${appState.focusMinutes === m ? 'btn-primary' : 'btn-secondary'} btn-compact" onclick="WellnessEngine.selectFocusMinutes(${m})">${m}m</button>
+              `).join('')}
+            </div>
+
+            <div id="focusTimerClock" class="timer-display">${formatClock(appState.focusRemainingSec)}</div>
+
+            <div class="field-group">
+              <label style="display:flex;align-items:center;gap:10px;cursor:pointer;">
+                <input
+                  type="checkbox"
+                  ${appState.autoLockOnFocus ? 'checked' : ''}
+                  onchange="appState.autoLockOnFocus = this.checked; saveAndRender(false);"
+                />
+                <span>Auto-lock screen when starting focus timer</span>
+              </label>
+            </div>
+
+            <div class="btn-pair">
+              <button type="button" class="btn-primary" onclick="WellnessEngine.toggleFocusTimer()">
+                ${appState.focusRunning ? 'Pause Timer' : 'Start Focus'}
+              </button>
+              <button type="button" class="btn-secondary" onclick="WellnessEngine.resetFocusTimer()">Reset Timer</button>
+            </div>
+          </section>
+        `;
+      },
+
+      relaxAndLockView() {
+        const allTips = [...BUILTIN_TIPS, ...(appState.customTips || [])];
+        const idx = Number(appState.tipIndex || 0) % Math.max(1, allTips.length);
+        const activeTip = allTips[idx];
+        const trackObj = AUDIO_TRACKS.find(t => t.id === appState.audioTrack) || AUDIO_TRACKS[0];
+        const screenMin = Math.floor((appState.screenSecondsToday || 0) / 60);
+        const screenLimit = Number(appState.dailyScreenLimitMin || 120);
+
+        return `
+          ${SharedBlocks.banner()}
+
+          <section class="surface-card surface-card-highlight">
+            <div class="row-between">
+              <h2>Screen Time Lock</h2>
+              <span class="status-chip chip-warn">${screenMin}m / ${screenLimit}m Today</span>
+            </div>
+            <p>Lock the screen with a countdown and PIN to stop excess screen time or take a break.</p>
+
+            <div class="field-group">
+              <label class="field-label" for="lockMinutesSelect">Lock Duration</label>
+              <select id="lockMinutesSelect" onchange="appState.lockMinutes = Number(this.value); saveAndRender(false);">
+                <option value="5" ${appState.lockMinutes === 5 ? 'selected' : ''}>5 Minutes (Quick Break)</option>
+                <option value="15" ${appState.lockMinutes === 15 ? 'selected' : ''}>15 Minutes (Short Break)</option>
+                <option value="25" ${appState.lockMinutes === 25 ? 'selected' : ''}>25 Minutes (Focus Lock)</option>
+                <option value="45" ${appState.lockMinutes === 45 ? 'selected' : ''}>45 Minutes (Deep Quiet)</option>
+              </select>
+            </div>
+
+            <div class="grid-two">
+              <div class="field-group">
+                <label class="field-label" for="lockPinInput">Unlock PIN</label>
+                <input id="lockPinInput" type="text" maxlength="8" value="${escapeText(appState.lockPin)}" onchange="appState.lockPin = (this.value || APP_CONFIG.defaultPin).trim(); saveAndRender(false);" />
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="dailyLimitInput">Daily Limit (Minutes)</label>
+                <input id="dailyLimitInput" type="number" min="15" max="600" value="${escapeText(screenLimit)}" onchange="appState.dailyScreenLimitMin = Math.max(15, Number(this.value) || 120); saveAndRender(true);" />
+              </div>
+            </div>
+
+            <button type="button" class="btn-warn" onclick="WellnessEngine.engageScreenLock(byId('lockMinutesSelect') ? byId('lockMinutesSelect').value : appState.lockMinutes, true)">
+              Lock Screen Now (${escapeText(appState.lockMinutes)}m)
+            </button>
+          </section>
+
+          <section class="surface-card">
+            <div class="row-between">
+              <h2>Relaxing Study Music</h2>
+              <span class="status-chip ${appState.audioPlaying ? 'chip-success' : 'status-chip'}">${appState.audioPlaying ? 'Playing' : 'Stopped'}</span>
+            </div>
+            <p>${escapeText(trackObj.summary)}</p>
+
+            <div class="field-group">
+              <label class="field-label" for="audioTrackSelect">Soundscape</label>
+              <select id="audioTrackSelect" onchange="appState.audioTrack = this.value; if (appState.audioPlaying) WellnessEngine.startAudio(); saveAndRender(true);">
+                ${AUDIO_TRACKS.map(tr => `<option value="${escapeText(tr.id)}" ${appState.audioTrack === tr.id ? 'selected' : ''}>${escapeText(tr.label)}</option>`).join('')}
+              </select>
+            </div>
+
+            <label class="field-label" for="audioVolumeRange">Volume: ${Math.round((appState.audioVolume || 0.25) * 100)}%</label>
+            <input id="audioVolumeRange" type="range" min="0.05" max="0.65" step="0.05" value="${escapeText(appState.audioVolume)}" oninput="WellnessEngine.setAudioVolume(this.value); saveAndRender(true);" />
+
+            <button type="button" class="btn-primary" onclick="WellnessEngine.toggleAudio()">
+              ${appState.audioPlaying ? 'Pause Relaxing Music' : 'Play Relaxing Music'}
+            </button>
+          </section>
+
+          <section class="surface-card">
+            <div class="row-between">
+              <h2>Focus Guardrails (Regain Style)</h2>
+              <span class="status-chip chip-accent">${Number(appState.streakDays || 1)}d • ${Number(appState.focusXp || 0)} XP</span>
+            </div>
+
+            <div class="field-group">
+              <label style="display:flex;align-items:center;gap:10px;cursor:pointer;">
+                <input
+                  type="checkbox"
+                  ${appState.guardrailEnabled ? 'checked' : ''}
+                  onchange="appState.guardrailEnabled = this.checked; saveAndRender(true);"
+                />
+                <span>Keep focus guardrails active</span>
+              </label>
+            </div>
+
+            <div class="grid-two">
+              <div class="field-group">
+                <label class="field-label" for="ruleNameField">Distraction Name</label>
+                <input id="ruleNameField" type="text" placeholder="e.g., Video Shorts" />
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="ruleCategoryField">Category</label>
+                <select id="ruleCategoryField">
+                  <option value="Social Feed">Social Feed</option>
+                  <option value="Entertainment">Entertainment</option>
+                  <option value="Messaging">Messaging</option>
+                </select>
+              </div>
+            </div>
+
+            <button type="button" class="btn-secondary" style="margin-bottom:12px;" onclick="AppController.addRule()">Add Distraction Rule</button>
+
+            ${(appState.distractionRules || []).map(rule => `
+              <div class="list-row">
+                <div class="list-row-main" style="cursor:default;">
+                  <div class="list-row-title">${escapeText(rule.name)}</div>
+                  <div class="chip-row" style="margin-top:8px;margin-bottom:0;">
+                    <span class="status-chip">${escapeText(rule.category)}</span>
+                    <span class="status-chip ${rule.active ? 'chip-danger' : 'status-chip'}">${rule.active ? 'Blocked' : 'Allowed'}</span>
+                  </div>
+                </div>
+                <div class="action-cluster">
+                  <button type="button" class="btn-secondary btn-compact" onclick="AppController.toggleRule('${escapeJsArg(rule.id)}')">Toggle</button>
+                  <button type="button" class="btn-danger btn-compact" onclick="AppController.deleteRule('${escapeJsArg(rule.id)}')">Remove</button>
+                </div>
+              </div>
+            `).join('')}
+          </section>
+
+          <section class="surface-card">
+            <div class="row-between">
+              <h2>Study Tips</h2>
+              <span class="status-chip">${idx + 1} / ${allTips.length}</span>
+            </div>
+            <div class="info-callout">
+              <div><strong>${escapeText(activeTip.title)} (${escapeText(activeTip.category)})</strong></div>
+              <div style="margin-top:6px;">${escapeText(activeTip.detail)}</div>
+            </div>
+            <button type="button" class="btn-secondary" style="margin-bottom:12px;" onclick="AppController.nextTip()">Next Study Tip</button>
+            <div class="field-group">
+              <label class="field-label" for="newTipField">Save Custom Study Tip</label>
+              <input id="newTipField" type="text" placeholder="Write a study tip..." />
+            </div>
+            <button type="button" class="btn-primary" onclick="AppController.addTip()">Save Study Tip</button>
+          </section>
+        `;
+      },
+
+      alertsAndNotesView() {
+        NotificationEngine.refreshPermissionState();
+        const unreadCount = (appState.notifications || []).filter(n => !n.read).length;
+
+        const filteredAlerts = (appState.notifications || []).filter(n => {
+          if (appState.alertFilter === 'unread') return !n.read;
+          if (appState.alertFilter === 'deadline') return n.category === 'Deadline';
+          return true;
+        });
+
+        const alertsMarkup = filteredAlerts.length === 0
+          ? `<p>No notifications in this filter.</p>`
+          : filteredAlerts.map(n => `
+              <div class="history-item ${n.read ? '' : 'history-unread'}">
+                <div class="row-between" style="margin-bottom:6px;">
+                  <strong>${escapeText(n.title)}</strong>
+                  <span class="status-chip ${n.read ? 'status-chip' : 'chip-warn'}">${n.read ? 'Read' : 'Unread'}</span>
+                </div>
+                <p style="margin-bottom:8px;">${escapeText(n.message)}</p>
+                <div class="row-between" style="margin-bottom:0;">
+                  <span>${escapeText(n.category)} • ${escapeText(n.time)}</span>
+                  ${!n.read ? `<button type="button" class="btn-primary btn-compact" onclick="NotificationEngine.markNotificationRead('${escapeJsArg(n.id)}')">Mark Read</button>` : ''}
+                </div>
+              </div>
+            `).join('');
+
+        const notesMarkup = (appState.notes || []).length === 0
+          ? `<p>No study notes saved yet.</p>`
+          : (appState.notes || []).map(note => `
+              <div class="note-box">
+                <div class="row-between" style="margin-bottom:6px;">
+                  <strong>${escapeText(note.title)}</strong>
+                  <button type="button" class="btn-danger btn-compact" onclick="AppController.deleteNote('${escapeJsArg(note.id)}')">Delete</button>
+                </div>
+                <div class="chip-row">
+                  <span class="status-chip">${escapeText(note.subject)}</span>
+                  <span class="status-chip">${escapeText(note.date)}</span>
+                </div>
+                <p style="margin-bottom:0;">${escapeText(note.body)}</p>
+              </div>
+            `).join('');
+
+        return `
+          ${SharedBlocks.banner()}
+
+          <section class="surface-card surface-card-highlight">
+            <div class="row-between">
+              <h2>Notification Center (T5)</h2>
+              <span class="status-chip ${unreadCount > 0 ? 'chip-warn' : 'chip-success'}">${unreadCount} Unread</span>
+            </div>
+            <p>Browser Notification API status: <strong>${escapeText(appState.browserNotificationStatus)}</strong></p>
+
+            <div class="field-group">
+              <label class="field-label" for="reminderLeadSelect">Reminder Lead Time</label>
+              <select id="reminderLeadSelect" onchange="appState.scheduledReminderMinutes = Number(this.value); saveAndRender(false);">
+                <option value="15" ${appState.scheduledReminderMinutes === 15 ? 'selected' : ''}>15 Minutes Before</option>
+                <option value="30" ${appState.scheduledReminderMinutes === 30 ? 'selected' : ''}>30 Minutes Before</option>
+                <option value="60" ${appState.scheduledReminderMinutes === 60 ? 'selected' : ''}>60 Minutes Before</option>
+              </select>
+            </div>
+
+            <div class="btn-stack" style="margin-bottom:12px;">
+              <button type="button" class="btn-primary" onclick="NotificationEngine.requestPermissionAndTest()">Request Permission & Send Test Alert</button>
+              <button type="button" class="btn-secondary" onclick="NotificationEngine.sendTestReminderNow()">Trigger Scheduled Reminder Now</button>
+              <div class="btn-pair">
+                <button type="button" class="btn-secondary" onclick="NotificationEngine.markAllNotificationsRead()">Mark All Read</button>
+                <button type="button" class="btn-danger" onclick="NotificationEngine.clearAllNotifications()">Clear Alerts</button>
+              </div>
+            </div>
+
+            <div class="filter-grid" style="grid-template-columns:repeat(3,1fr);">
+              <button type="button" class="${appState.alertFilter === 'all' ? 'btn-primary' : 'btn-secondary'} btn-compact" onclick="NotificationEngine.setAlertFilter('all')">All (${(appState.notifications || []).length})</button>
+              <button type="button" class="${appState.alertFilter === 'unread' ? 'btn-primary' : 'btn-secondary'} btn-compact" onclick="NotificationEngine.setAlertFilter('unread')">Unread (${unreadCount})</button>
+              <button type="button" class="${appState.alertFilter === 'deadline' ? 'btn-primary' : 'btn-secondary'} btn-compact" onclick="NotificationEngine.setAlertFilter('deadline')">Deadlines</button>
+            </div>
+
+            <div>${alertsMarkup}</div>
+          </section>
+
+          <section class="surface-card">
+            <h2>Revision Notes</h2>
+            <div class="field-group">
+              <label class="field-label" for="noteTitleField">Note Title</label>
+              <input id="noteTitleField" type="text" placeholder="e.g., Indexing Summary" />
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="noteSubjectField">Subject</label>
+              <select id="noteSubjectField">
+                ${SUBJECTS.map(s => `<option value="${escapeText(s)}">${escapeText(s)}</option>`).join('')}
+              </select>
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="noteBodyField">Note Content</label>
+              <textarea id="noteBodyField" placeholder="Write key study points..."></textarea>
+            </div>
+            <button type="button" class="btn-primary" style="margin-bottom:12px;" onclick="AppController.addNote()">Save Revision Note</button>
+            ${notesMarkup}
+          </section>
+        `;
+      },
+
+      roleAndSyncView() {
+        const queuedCount = appState.tasks.filter(t => !t.synced).length;
+        const logsMarkup = (appState.activityLog || []).slice(0, 10).map(entry => `
+          <div class="history-item">
+            <strong>[${escapeText(entry.time)}] ${escapeText(entry.tag)}</strong>
+            <div style="margin-top:4px;">${escapeText(entry.detail)}</div>
+          </div>
+        `).join('');
+
+        const checklistMarkup = CHECKLIST_T1_T6.map(item => `
+          <div class="list-row">
+            <span class="status-chip chip-success">${escapeText(item.code)}</span>
+            <span style="flex:1;">${escapeText(item.text)}</span>
+          </div>
+        `).join('');
+
+        const summaryPreviewMarkup = appState.summaryText
+          ? `
+            <div class="summary-box">
+              <div class="row-between">
+                <strong>Asset AI Task Summary Preview</strong>
+                <button type="button" class="btn-secondary btn-compact" onclick="AppController.hideSummaryPreview()">Hide</button>
+              </div>
+              <textarea readonly onclick="this.select()">${escapeText(appState.summaryText)}</textarea>
+            </div>
+          `
+          : '';
+
+        return `
+          ${SharedBlocks.banner()}
+          ${SharedBlocks.appearanceStudioCard(false)}
+
+          <section class="surface-card">
+            <div class="row-between">
+              <h2>Profile Photo & Role (T2)</h2>
+              <span class="status-chip ${appState.role === 'Mentor' ? 'chip-accent' : 'chip-info'}">${escapeText(appState.role)}</span>
+            </div>
+
+            <div class="profile-header-cluster" style="margin-bottom:12px;">
+              ${SharedBlocks.avatarMarkup(appState.studentName, appState.avatarDataUrl, 'avatar-frame-lg')}
+              <div>
+                <div class="list-row-title">${escapeText(appState.studentName)}</div>
+                <div>${appState.avatarDataUrl ? 'Gallery photo saved locally' : 'Using initials avatar'}</div>
+              </div>
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="galleryPhotoInput">Upload Profile Photo from Gallery</label>
+              <input
+                id="galleryPhotoInput"
+                type="file"
+                accept="image/*"
+                onchange="AppController.handleGalleryPhotoSelection(this)"
+              />
+            </div>
+
+            ${
+              appState.avatarDataUrl
+                ? `<button type="button" class="btn-danger" style="margin-bottom:12px;" onclick="AppController.removeGalleryPhoto()">Remove Profile Photo</button>`
+                : ''
+            }
+
+            <div class="field-group">
+              <label class="field-label" for="userNameField">Full Name</label>
+              <input id="userNameField" type="text" value="${escapeText(appState.studentName)}" />
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="userEmailField">Email</label>
+              <input id="userEmailField" type="email" value="${escapeText(appState.studentEmail)}" />
+            </div>
+
+            <div class="grid-two">
+              <div class="field-group">
+                <label class="field-label" for="userRoleField">Role</label>
+                <select id="userRoleField">
+                  <option value="Student" ${appState.role === 'Student' ? 'selected' : ''}>Student</option>
+                  <option value="Mentor" ${appState.role === 'Mentor' ? 'selected' : ''}>Mentor</option>
+                </select>
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="weeklyGoalField">Weekly Goal (Hours)</label>
+                <input id="weeklyGoalField" type="number" min="1" max="80" value="${escapeText(appState.weeklyGoalHours)}" />
+              </div>
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="mentorNoteField">Mentor Guidance Note</label>
+              <textarea id="mentorNoteField">${escapeText(appState.mentorNote)}</textarea>
+            </div>
+
+            <div class="btn-pair">
+              <button type="button" class="btn-primary" onclick="AppController.saveProfile()">Save Profile</button>
+              <button type="button" class="btn-secondary" onclick="AppController.showOnboardingAgain()">Onboarding</button>
+            </div>
+          </section>
+
+          <section class="surface-card">
+            <div class="row-between">
+              <h2>Offline Sync Engine (T4 & T5)</h2>
+              <span class="status-chip ${appState.isOnline ? 'chip-success' : 'chip-warn'}">${appState.isOnline ? 'Online' : 'Offline'}</span>
+            </div>
+
+            <div class="btn-stack">
+              <button type="button" class="btn-secondary" onclick="AppController.toggleNetwork()">
+                Network Mode: ${appState.isOnline ? 'Online (Tap for Offline)' : 'Offline (Tap for Online)'}
+              </button>
+
+              <button type="button" class="btn-primary" ${appState.isSyncing ? 'disabled' : ''} onclick="SyncEngine.runSync(true)">
+                ${appState.isSyncing ? 'Syncing...' : `Sync Pending Tasks (${queuedCount} queued)`}
+              </button>
+
+              <button type="button" class="btn-secondary" onclick="AppController.toggleSimulatedFailure()">
+                Simulate API Error: ${appState.simulateApiError ? 'ON' : 'OFF'}
+              </button>
+            </div>
+
+            <div style="margin-top:14px;">
+              <h3>Activity Log</h3>
+              ${logsMarkup}
+            </div>
+          </section>
+
+          <section class="surface-card">
+            <h2>Release Readiness & Export (T6)</h2>
+            <div style="margin-bottom:12px;">${checklistMarkup}</div>
+
+            <div class="btn-pair">
+              <button type="button" class="btn-primary" onclick="AppController.copyTaskSummary()">Copy Summary</button>
+              <button type="button" class="btn-danger" onclick="AppController.resetAll()">Reset Data</button>
+            </div>
+            ${summaryPreviewMarkup}
+          </section>
+        `;
+      }
+    };
+
+    /* =========================================================================
+       8. SYNCHRONOUS RENDERER & IMMEDIATE BOOTSTRAP (ZERO WHITE SCREEN)
+       ========================================================================= */
+
+    const RenderEngine = {
+      renderNavHighlight() {
+        const ids = ['tasks', 'ai', 'compete', 'relax', 'alerts', 'role'];
+        ids.forEach(tab => {
+          const btn = byId(`tabBtn-${tab}`);
+          if (btn) btn.classList.toggle('bar-active', appState.activeTab === tab);
+        });
+      },
+
+      renderLockScreen() {
+        const container = byId('lockScreenContainer');
+        if (!container) return;
+
+        if (!appState.lockActive) {
+          container.innerHTML = '';
+          return;
+        }
+
+        container.innerHTML = `
+          <div class="lock-overlay" role="dialog" aria-modal="true" aria-label="Asset AI Screen Time Lock">
+            <div class="lock-card">
+              <span class="status-chip chip-warn">Asset AI Screen Lock Active</span>
+              <h2 style="color:#f8fafc;margin-top:12px;">Screen Time Lock</h2>
+              <p style="color:#cbd5e1;">Take a screen break until the countdown ends or unlock with your PIN.</p>
+              <div id="lockScreenClock" class="timer-display">${formatClock(appState.lockRemainingSec)}</div>
+              ${appState.lockError ? `<div class="validation-box">${escapeText(appState.lockError)}</div>` : ''}
+              <input id="lockPinEntry" type="password" maxlength="8" placeholder="Enter PIN (default: ${escapeText(appState.lockPin || APP_CONFIG.defaultPin)})" />
+              <button type="button" class="btn-primary" onclick="WellnessEngine.unlockWithPin()">Unlock Screen</button>
+            </div>
+          </div>
+        `;
+      },
+
+      renderTaskSectionOnly() {
+        const target = byId('taskListContainer');
+        if (target) target.innerHTML = Views.taskListMarkup();
+      },
+
+      renderCurrentView() {
+        const host = byId('mainAppContainer');
+        if (!host) return;
+
+        switch (appState.activeTab) {
+          case 'ai':
+            host.innerHTML = Views.aiAndTimerView();
+            break;
+          case 'compete':
+            host.innerHTML = Views.competeView();
+            break;
+          case 'relax':
+            host.innerHTML = Views.relaxAndLockView();
+            break;
+          case 'alerts':
+            host.innerHTML = Views.alertsAndNotesView();
+            break;
+          case 'role':
+            host.innerHTML = Views.roleAndSyncView();
+            break;
+          case 'tasks':
+          default:
+            host.innerHTML = Views.tasksView();
+            break;
+        }
+      },
+
+      renderAll() {
+        try {
+          AppearanceEngine.applyAppearance();
+          this.renderNavHighlight();
+          this.renderCurrentView();
+          this.renderLockScreen();
+        } catch (err) {
+          const host = byId('mainAppContainer');
+          if (host) {
+            host.innerHTML = `
+              <section class="surface-card surface-card-highlight">
+                <h2>Asset AI Recovery Mode</h2>
+                <p>${escapeText(err && err.message ? err.message : 'Display fallback triggered.')}</p>
+                <button type="button" class="btn-primary" onclick="AppController.resetAll()">Reset App State</button>
+              </section>
+            `;
+          }
+        }
+      }
+    };
+
+    /* Immediate Synchronous Boot — Prevents Blank / White Screen */
+    (function bootstrapAssetAi() {
+      AppearanceEngine.applyAppearance();
+      NotificationEngine.refreshPermissionState();
+      const hadUrgent = NotificationEngine.scanTaskDeadlines();
+      RenderEngine.renderAll();
+      WellnessEngine.startScreenTracker();
+
+      if (hadUrgent) {
+        StorageManager.writeState(appState);
+      }
+      if (appState.isOnline && appState.tasks.some(t => !t.synced)) {
+        SyncEngine.runSync(false);
+      }
+    })();
+  </script>
+</body>
+</html>
